@@ -4,7 +4,7 @@ WordPress plugin by Brainstorm Force that adds structured data (schema markup / 
 
 - **Plugin slug:** `all-in-one-schemaorg-rich-snippets`
 - **Version:** 1.7.7
-- **Text domain:** `rich-snippets`
+- **Text domain:** `all-in-one-schemaorg-rich-snippets` (matches the slug; legacy `rich-snippets-{locale}.mo` files are still loaded)
 - **PHP:** 7.4 – 8.3 | **WP:** 3.7+ (tested to 6.9)
 - **License:** GPL v2
 - **Repo:** https://github.com/brainstormforce/all-in-one-schemaorg-rich-snippets
@@ -111,7 +111,7 @@ npx grunt zip
 - **Pre-commit hook blocks literal conflict markers** (7x `<`, 7x `=`, 7x `>`) in any committed file — including docs. Use alternative notation in documentation.
 - **PHPCS excludes:** `lib/`, `vendor/`, `admin/bsf-analytics/`, `node_modules/`, `stubs/` — don't add production code there expecting it to be linted.
 - **PHPStan baseline:** `phpstan-baseline.neon` suppresses known false positives — add new intentional patterns here rather than inline ignores.
-- **Text domain is `rich-snippets`** (not the plugin slug `all-in-one-schemaorg-rich-snippets`).
+- **Text domain is the plugin slug `all-in-one-schemaorg-rich-snippets`** (it was `rich-snippets` before; `rich_snippet_translation()` still loads legacy `rich-snippets-{locale}.mo` files).
 - **`register_activation_hook`** is called in `index.php` and seeds options via `settings.php` — re-running `add_option()` is safe (won't overwrite existing values).
 - **Schema Pro detection:** `is_schema_pro_installed()` checks for `wp-schema-pro/wp-schema-pro.php` file existence to conditionally show the "Get Schema Pro" upsell.
 

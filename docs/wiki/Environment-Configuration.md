@@ -133,7 +133,7 @@ Pre-commit hook runs:
 
 ## i18n / Translations
 
-Text domain: `rich-snippets`
+Text domain: `all-in-one-schemaorg-rich-snippets`
 Languages directory: `languages/`
 
 ```bash

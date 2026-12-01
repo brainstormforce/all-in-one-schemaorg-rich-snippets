@@ -60,7 +60,7 @@ The zip includes all plugin files **except**:
 
 ## i18n / Translations Workflow
 
-Translations use the text domain `rich-snippets`. Language files are stored in `languages/`.
+Translations use the text domain `all-in-one-schemaorg-rich-snippets`, which matches the plugin slug. Language files are stored in `languages/`.
 
 ### Step 1 — Extract strings to .pot
 

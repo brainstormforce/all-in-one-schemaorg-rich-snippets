@@ -647,16 +647,16 @@ add_action( 'wp_ajax_bsf_oembed_handler', 'bsf_oembed_ajax_results' );
 function bsf_oembed_ajax_results() {
 	// verify our nonce.
 	if ( ! ( isset( $_REQUEST['bsf_ajax_nonce'], $_REQUEST['oembed_url'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['bsf_ajax_nonce'] ) ), 'bsf_meta_box_ajax_nonce' ) ) ) {
-		wp_send_json_error( __( 'Security check failed.', 'rich-snippets' ), 403 );
+		wp_send_json_error( __( 'Security check failed.', 'all-in-one-schemaorg-rich-snippets' ), 403 );
 	}
 	// verify capability.
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_send_json_error( __( 'Unauthorized access.', 'rich-snippets' ), 403 );
+		wp_send_json_error( __( 'Unauthorized access.', 'all-in-one-schemaorg-rich-snippets' ), 403 );
 	}
 	// sanitize our search string.
 	$oembed_string = sanitize_text_field( wp_unslash( $_REQUEST['oembed_url'] ) );
 	if ( empty( $oembed_string ) ) {
-		$return = '<p class="ui-state-error-text">' . __( 'Please Try Again', 'rich-snippets' ) . '</p>';
+		$return = '<p class="ui-state-error-text">' . __( 'Please Try Again', 'all-in-one-schemaorg-rich-snippets' ) . '</p>';
 		$found  = 'not found';
 	} else {
 		global $wp_embed;
@@ -672,13 +672,13 @@ function bsf_oembed_ajax_results() {
 		if ( $check_embed && $fallback !== $check_embed ) {
 			// Embed data.
 			$field_id = isset( $_REQUEST['field_id'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['field_id'] ) ) : '';
-			$return   = '<div class="embed_status">' . $check_embed . '<a href="#" class="bsf_remove_file_button" rel="' . esc_attr( $field_id ) . '">' . __( 'Remove Embed', 'rich-snippets' ) . '</a></div>';
+			$return   = '<div class="embed_status">' . $check_embed . '<a href="#" class="bsf_remove_file_button" rel="' . esc_attr( $field_id ) . '">' . __( 'Remove Embed', 'all-in-one-schemaorg-rich-snippets' ) . '</a></div>';
 			// set our response id.
 			$found = 'found';
 		} else {
 			// error info when no oEmbeds were found.
 			/* translators: %s: $fallback */
-			$return = '<p class="ui-state-error-text">' . sprintf( __( 'No oEmbed Results Found for %s. View more info at', 'rich-snippets' ), $fallback ) . ' <a href="http://codex.wordpress.org/Embeds" target="_blank">codex.wordpress.org/Embeds</a>.</p>';
+			$return = '<p class="ui-state-error-text">' . sprintf( __( 'No oEmbed Results Found for %s. View more info at', 'all-in-one-schemaorg-rich-snippets' ), $fallback ) . ' <a href="http://codex.wordpress.org/Embeds" target="_blank">codex.wordpress.org/Embeds</a>.</p>';
 			// set our response id.
 			$found = 'not found';
 		}

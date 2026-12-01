@@ -30,7 +30,7 @@ This page documents all WordPress actions and filters registered by Schema - All
 | Hook | Callback | Priority | Arguments | Description |
 |---|---|---|---|---|
 | `init` | `bsf_initialize_bsf_meta_boxes()` | 9999 | — | Instantiates `Bsf_Meta_Box` for each configured meta box |
-| `plugins_loaded` | `RichSnippets::rich_snippet_translation()` | 10 | — | Loads the `rich-snippets` text domain |
+| `plugins_loaded` | `RichSnippets::rich_snippet_translation()` | 10 | — | Loads the `all-in-one-schemaorg-rich-snippets` text domain |
 | `save_post` | `Bsf_Meta_Box::save()` | 10 | `$post_id` | Saves meta box field values to post meta |
 
 ### Front-End Hooks

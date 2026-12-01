@@ -7,7 +7,7 @@ module.exports = function (grunt) {
 
 		addtextdomain: {
 			options: {
-				textdomain: "rich-snippets",
+				textdomain: "all-in-one-schemaorg-rich-snippets",
 			},
 			update_all_domains: {
 				options: {

@@ -158,7 +158,7 @@ function display_rich_snippet( $content ) {
 		$args_review = get_option( 'bsf_review' );
 
 		$review  = '';
-		$review .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
+		$review .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'all-in-one-schemaorg-rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
 
 		if ( '' !== $args_review['review_title'] ) {
 			$review .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_review['review_title'] ) ) . '</div>';
@@ -425,7 +425,7 @@ function display_rich_snippet( $content ) {
 
 		$event = '';
 
-		$event .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
+		$event .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'all-in-one-schemaorg-rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
 
 		if ( '' !== $args_event['snippet_title'] ) {
 			$event .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_event['snippet_title'] ) ) . '</div>';
@@ -596,7 +596,7 @@ function display_rich_snippet( $content ) {
 
 		$people = '';
 
-		$people .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
+		$people .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'all-in-one-schemaorg-rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
 
 		if ( '' !== $args_person['snippet_title'] ) {
 			$people .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_person['snippet_title'] ) ) . '</div>';
@@ -789,7 +789,7 @@ function display_rich_snippet( $content ) {
 		global $post;
 		$recipe = '';
 
-		$recipe .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
+		$recipe .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'all-in-one-schemaorg-rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
 
 		$args_recipe = get_option( 'bsf_recipe' );
 
@@ -1054,7 +1054,7 @@ function display_rich_snippet( $content ) {
 		$video .= '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 
 		// Start the video rendering logic.
-		$video .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
+		$video .= '<div id="snippet-box" role="complementary" aria-label="' . esc_attr__( 'Schema Information', 'all-in-one-schemaorg-rich-snippets' ) . '" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
 
 		if ( '' !== $args_video['snippet_title'] ) {
 			$video .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_video['snippet_title'] ) ) . '</div>';
@@ -1492,21 +1492,21 @@ function bsf_add_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
 		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
-		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 
 	// Only accept ratings for published posts that actually render a rating form.
 	if ( ! bsf_is_rateable_post( $postid ) ) {
-		wp_send_json_error( __( 'Invalid rating request.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Invalid rating request.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	$stars = isset( $_POST['star-review'] ) ? intval( $_POST['star-review'] ) : 0;
 
 	// Ratings are 1-5 stars; reject anything outside that range.
 	if ( $stars < 1 || $stars > 5 ) {
-		wp_send_json_error( __( 'Invalid rating value.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Invalid rating value.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	// Derive the visitor IP server-side; never trust a client-supplied value.
@@ -1517,7 +1517,7 @@ function bsf_add_rating() {
 	if ( ! empty( $existing ) && is_array( $existing ) ) {
 		foreach ( $existing as $rating_row ) {
 			if ( isset( $rating_row['user_ip'] ) && $rating_row['user_ip'] === $ip ) {
-				wp_send_json_error( __( 'You have already rated this item.', 'rich-snippets' ) );
+				wp_send_json_error( __( 'You have already rated this item.', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 		}
 	}
@@ -1529,9 +1529,9 @@ function bsf_add_rating() {
 	);
 
 	if ( false === add_post_meta( $postid, 'post-rating', $user_rating ) ) {
-		wp_send_json_error( __( 'Error adding your rating', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Error adding your rating', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
-	wp_send_json_success( __( 'Ratings added successfully !', 'rich-snippets' ) );
+	wp_send_json_success( __( 'Ratings added successfully !', 'all-in-one-schemaorg-rich-snippets' ) );
 }
 /**
  * Bsf_update_rating.
@@ -1540,21 +1540,21 @@ function bsf_update_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
 		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
-		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 
 	// Only accept ratings for published posts that actually render a rating form.
 	if ( ! bsf_is_rateable_post( $postid ) ) {
-		wp_send_json_error( __( 'Invalid rating request.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Invalid rating request.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	$stars = isset( $_POST['star-review'] ) ? intval( $_POST['star-review'] ) : 0;
 
 	// Ratings are 1-5 stars; reject anything outside that range.
 	if ( $stars < 1 || $stars > 5 ) {
-		wp_send_json_error( __( 'Invalid rating value.', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Invalid rating value.', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
 
 	// Derive the visitor IP server-side; never trust a client-supplied value.
@@ -1579,22 +1579,22 @@ function bsf_update_rating() {
 			// unchanged value and for a failed write, and telling the visitor
 			// their rating errored would be misleading.
 			if ( isset( $rating_row['user_rating'] ) && (int) $rating_row['user_rating'] === $stars ) {
-				wp_send_json_error( __( 'You have already given this rating.', 'rich-snippets' ) );
+				wp_send_json_error( __( 'You have already given this rating.', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 
 			if ( false === update_post_meta( $postid, 'post-rating', $user_rating, $rating_row ) ) {
-				wp_send_json_error( __( 'Error updating your rating', 'rich-snippets' ) );
+				wp_send_json_error( __( 'Error updating your rating', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 
-			wp_send_json_success( __( 'Ratings updated successfully !', 'rich-snippets' ) );
+			wp_send_json_success( __( 'Ratings updated successfully !', 'all-in-one-schemaorg-rich-snippets' ) );
 		}
 	}
 
 	// No existing rating for this IP; store it as a new rating.
 	if ( false === add_post_meta( $postid, 'post-rating', $user_rating ) ) {
-		wp_send_json_error( __( 'Error updating your rating', 'rich-snippets' ) );
+		wp_send_json_error( __( 'Error updating your rating', 'all-in-one-schemaorg-rich-snippets' ) );
 	}
-	wp_send_json_success( __( 'Ratings updated successfully !', 'rich-snippets' ) );
+	wp_send_json_success( __( 'Ratings updated successfully !', 'all-in-one-schemaorg-rich-snippets' ) );
 }
 /**
  * Display_rating.
@@ -1602,15 +1602,15 @@ function bsf_update_rating() {
 function display_rating() {
 
 		global $post;
-		$rating  = '<span class="ratings"><div class="star-blocks" role="group" aria-label="' . esc_attr__( 'Rate this item', 'rich-snippets' ) . '">';
+		$rating  = '<span class="ratings"><div class="star-blocks" role="group" aria-label="' . esc_attr__( 'Rate this item', 'all-in-one-schemaorg-rich-snippets' ) . '">';
 		$rating .= '<form name="rating" method="post" action="' . get_permalink() . '" id="bsf-rating" onsubmit="return false;">';
-		$rating .= '<fieldset><legend class="bsf-sr-only">' . esc_html__( 'Rating', 'rich-snippets' ) . '</legend>';
+		$rating .= '<fieldset><legend class="bsf-sr-only">' . esc_html__( 'Rating', 'all-in-one-schemaorg-rich-snippets' ) . '</legend>';
 		$rating .= wp_nonce_field( 'bsf_rating', 'bsf_rating_nonce', true, false );
-		$rating .= '<input type="radio" name="star-review" class="star star-1" value="1" id="bsf-star-1" aria-label="' . esc_attr__( '1 star', 'rich-snippets' ) . '"/><label for="bsf-star-1" class="bsf-sr-only">' . esc_html__( '1 star', 'rich-snippets' ) . '</label>';
-		$rating .= '<input type="radio" name="star-review" class="star star-2" value="2" id="bsf-star-2" aria-label="' . esc_attr__( '2 stars', 'rich-snippets' ) . '"/><label for="bsf-star-2" class="bsf-sr-only">' . esc_html__( '2 stars', 'rich-snippets' ) . '</label>';
-		$rating .= '<input type="radio" name="star-review" class="star star-3" value="3" id="bsf-star-3" aria-label="' . esc_attr__( '3 stars', 'rich-snippets' ) . '"/><label for="bsf-star-3" class="bsf-sr-only">' . esc_html__( '3 stars', 'rich-snippets' ) . '</label>';
-		$rating .= '<input type="radio" name="star-review" class="star star-4" value="4" id="bsf-star-4" aria-label="' . esc_attr__( '4 stars', 'rich-snippets' ) . '"/><label for="bsf-star-4" class="bsf-sr-only">' . esc_html__( '4 stars', 'rich-snippets' ) . '</label>';
-		$rating .= '<input type="radio" name="star-review" class="star star-5" value="5" id="bsf-star-5" aria-label="' . esc_attr__( '5 stars', 'rich-snippets' ) . '"/><label for="bsf-star-5" class="bsf-sr-only">' . esc_html__( '5 stars', 'rich-snippets' ) . '</label>';
+		$rating .= '<input type="radio" name="star-review" class="star star-1" value="1" id="bsf-star-1" aria-label="' . esc_attr__( '1 star', 'all-in-one-schemaorg-rich-snippets' ) . '"/><label for="bsf-star-1" class="bsf-sr-only">' . esc_html__( '1 star', 'all-in-one-schemaorg-rich-snippets' ) . '</label>';
+		$rating .= '<input type="radio" name="star-review" class="star star-2" value="2" id="bsf-star-2" aria-label="' . esc_attr__( '2 stars', 'all-in-one-schemaorg-rich-snippets' ) . '"/><label for="bsf-star-2" class="bsf-sr-only">' . esc_html__( '2 stars', 'all-in-one-schemaorg-rich-snippets' ) . '</label>';
+		$rating .= '<input type="radio" name="star-review" class="star star-3" value="3" id="bsf-star-3" aria-label="' . esc_attr__( '3 stars', 'all-in-one-schemaorg-rich-snippets' ) . '"/><label for="bsf-star-3" class="bsf-sr-only">' . esc_html__( '3 stars', 'all-in-one-schemaorg-rich-snippets' ) . '</label>';
+		$rating .= '<input type="radio" name="star-review" class="star star-4" value="4" id="bsf-star-4" aria-label="' . esc_attr__( '4 stars', 'all-in-one-schemaorg-rich-snippets' ) . '"/><label for="bsf-star-4" class="bsf-sr-only">' . esc_html__( '4 stars', 'all-in-one-schemaorg-rich-snippets' ) . '</label>';
+		$rating .= '<input type="radio" name="star-review" class="star star-5" value="5" id="bsf-star-5" aria-label="' . esc_attr__( '5 stars', 'all-in-one-schemaorg-rich-snippets' ) . '"/><label for="bsf-star-5" class="bsf-sr-only">' . esc_html__( '5 stars', 'all-in-one-schemaorg-rich-snippets' ) . '</label>';
 		$rating .= '</fieldset>';
 		$rating .= '<input type="hidden" name="post_id" value="' . $post->ID . '" />';
 		$rating .= '</form>';
@@ -1653,14 +1653,14 @@ function show_nps_notice() {
 				'message'          => array(
 					// Step 1 i.e rating input.
 					'logo'                  => esc_url( plugins_url( 'admin/images/icon_32.png', __FILE__ ) ),
-					'plugin_name'           => __( 'All In One Schema Rich Snippets', 'rich-snippets' ),
-					'nps_rating_message'    => __( 'How likely are you to recommend All In One Schema Rich Snippets to your friends or colleagues?', 'rich-snippets' ),
+					'plugin_name'           => __( 'All In One Schema Rich Snippets', 'all-in-one-schemaorg-rich-snippets' ),
+					'nps_rating_message'    => __( 'How likely are you to recommend All In One Schema Rich Snippets to your friends or colleagues?', 'all-in-one-schemaorg-rich-snippets' ),
 					// Step 2A i.e. positive.
-					'feedback_content'      => __( 'Could you please do us a favor and give us a 5-star rating on Wordpress? It would help others choose All In One Schema Rich Snippets with confidence. Thank you!', 'rich-snippets' ),
+					'feedback_content'      => __( 'Could you please do us a favor and give us a 5-star rating on Wordpress? It would help others choose All In One Schema Rich Snippets with confidence. Thank you!', 'all-in-one-schemaorg-rich-snippets' ),
 					'plugin_rating_link'    => esc_url( 'https://wordpress.org/support/plugin/all-in-one-schemaorg-rich-snippets/reviews/#new-post' ),
 					// Step 2B i.e. negative.
-					'plugin_rating_title'   => __( 'Thank you for your feedback', 'rich-snippets' ),
-					'plugin_rating_content' => __( 'We value your input. How can we improve your experience?', 'rich-snippets' ),
+					'plugin_rating_title'   => __( 'Thank you for your feedback', 'all-in-one-schemaorg-rich-snippets' ),
+					'plugin_rating_content' => __( 'We value your input. How can we improve your experience?', 'all-in-one-schemaorg-rich-snippets' ),
 				),
 			)
 		);
