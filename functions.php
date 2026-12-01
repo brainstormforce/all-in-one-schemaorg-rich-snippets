@@ -207,6 +207,9 @@ function display_rich_snippet( $content ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_event['event_title'] ) ) . '</div>';
 					}
 					$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $item_event_name ) ) . '</span></div>';
+				} elseif ( '' !== trim( $item ) ) {
+					// Fall back to "Item to be reviewed" so the reviewed item always has a name.
+					$review .= '<meta itemprop="name" content="' . esc_attr( $item ) . '">';
 				}
 				if ( '' !== trim( $item_event_start_date ) ) {
 					if ( '' !== $item_event['start_time'] ) {
@@ -259,6 +262,9 @@ function display_rich_snippet( $content ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_product['product_name'] ) ) . '</div>';
 					}
 					$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $item_pro_name ) ) . '</span></div>';
+				} elseif ( '' !== trim( $item ) ) {
+					// Fall back to "Item to be reviewed" so the reviewed item always has a name.
+					$review .= '<meta itemprop="name" content="' . esc_attr( $item ) . '">';
 				}
 
 				if ( '' !== trim( $item_pro_price ) ) {
@@ -293,6 +299,9 @@ function display_rich_snippet( $content ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_recipe['recipe_name'] ) ) . '</div>';
 					}
 					$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $item_recp_name ) ) . '</span></div>';
+				} elseif ( '' !== trim( $item ) ) {
+					// Fall back to "Item to be reviewed" so the reviewed item always has a name.
+					$review .= '<meta itemprop="name" content="' . esc_attr( $item ) . '">';
 				}
 				if ( '' !== trim( $item_recp_photo ) ) {
 					$review .= '<meta itemprop="image" content="' . esc_attr( $item_recp_photo ) . '">';
@@ -307,6 +316,9 @@ function display_rich_snippet( $content ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_soft['software_name'] ) ) . '</div>';
 					}
 					$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $item_soft_name ) ) . '</span></div>';
+				} elseif ( '' !== trim( $item ) ) {
+					// Fall back to "Item to be reviewed" so the reviewed item always has a name.
+					$review .= '<meta itemprop="name" content="' . esc_attr( $item ) . '">';
 				}
 				if ( '' !== trim( $item_os_name ) ) {
 					if ( $item_soft['software_name'] ) {
@@ -328,6 +340,9 @@ function display_rich_snippet( $content ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_video['video_title'] ) ) . '</div>';
 					}
 					$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $item_video_title ) ) . "</span></div><div class='snippet-clear'></div>";
+				} elseif ( '' !== trim( $item ) ) {
+					// Fall back to "Item to be reviewed" so the reviewed item always has a name.
+					$review .= '<meta itemprop="name" content="' . esc_attr( $item ) . '">';
 				}
 				if ( '' !== trim( $item_video_desc ) ) {
 					if ( '' !== $item_video['video_desc'] ) {
@@ -346,6 +361,19 @@ function display_rich_snippet( $content ) {
 				}
 				$review .= '</span></div>';
 			}
+		}
+		$typed_review_items = array( 'item_event', 'item_product', 'item_recipe', 'item_software', 'item_video' );
+		if ( ! in_array( $item_review_type, $typed_review_items, true ) && '' !== trim( $item ) ) {
+			/**
+			 * Filters the schema.org type used for the reviewed item when no Item Review Type is selected.
+			 *
+			 * @since x.x.x
+			 *
+			 * @param string $item_type Schema.org type name. Default 'Thing'.
+			 * @param int    $post_id   Post ID.
+			 */
+			$default_item_type = (string) apply_filters( 'aiosrs_review_default_item_type', 'Thing', $post->ID );
+			$review           .= '<span itemprop="itemReviewed" itemscope itemtype="' . esc_url( 'https://schema.org/' . $default_item_type ) . '"><meta itemprop="name" content="' . esc_attr( $item ) . '"></span>';
 		}
 		$review .= "</div>
 			</div><div style='clear:both;'></div>";
