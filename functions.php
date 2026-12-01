@@ -61,6 +61,34 @@ function bsf_initialize_bsf_meta_boxes() {
 	}
 }
 /**
+ * Convert a saved Event date to an ISO 8601 date (Y-m-d) for schema output.
+ *
+ * Event dates are stored as typed in the meta box, which the datepicker
+ * fills as mm/dd/yyyy. Values that cannot be parsed are returned unchanged.
+ *
+ * @since x.x.x
+ *
+ * @param string $date Saved date value.
+ * @return string ISO 8601 date, or the original value when it cannot be parsed.
+ */
+function aiosrs_get_iso_date( $date ) {
+	$date = trim( (string) $date );
+	if ( '' === $date ) {
+		return '';
+	}
+
+	foreach ( array( 'm/d/Y', 'Y-m-d' ) as $format ) {
+		$parsed = DateTime::createFromFormat( '!' . $format, $date );
+		if ( $parsed && $parsed->format( $format ) === $date ) {
+			return $parsed->format( 'Y-m-d' );
+		}
+	}
+
+	$timestamp = strtotime( $date );
+
+	return false !== $timestamp ? gmdate( 'Y-m-d', $timestamp ) : $date;
+}
+/**
  * Decide whether the snippet box should be appended to this the_content call.
  *
  * The box is only added on single posts and pages, and never to content that
@@ -215,7 +243,7 @@ function display_rich_snippet( $content ) {
 					if ( '' !== $item_event['start_time'] ) {
 						$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $item_event['start_time'] ) ) . '</div>';
 					}
-					$review .= " <div class='snippet-data'><span itemprop='startDate' datetime='" . esc_attr( $item_event_start_date ) . "T00:00-00:00'>" . esc_attr( $item_event_start_date ) . '</span></div>';
+					$review .= " <div class='snippet-data'><time itemprop='startDate' datetime='" . esc_attr( aiosrs_get_iso_date( $item_event_start_date ) ) . "'>" . esc_html( $item_event_start_date ) . '</time></div>';
 				}
 				if ( '' !== trim( $item_event_org ) ) {
 					if ( '' !== $item_event['event_location'] ) {
@@ -462,13 +490,13 @@ function display_rich_snippet( $content ) {
 				$event .= '<span class="snippet-label-img">' . esc_attr( stripslashes( $args_event['start_time'] ) ) . '</span>';
 			}
 
-			$event .= ' <div class="snippet-data-img"> <span itemprop="startDate" datetime="' . esc_attr( $event_start_date ) . 'T00:00-00:00">' . esc_attr( $event_start_date ) . '</span></div><div class="snippet-clear"></div>';
+			$event .= ' <div class="snippet-data-img"> <time itemprop="startDate" datetime="' . esc_attr( aiosrs_get_iso_date( $event_start_date ) ) . '">' . esc_html( $event_start_date ) . '</time></div><div class="snippet-clear"></div>';
 		}
 		if ( '' !== trim( $event_end_date ) ) {
 			if ( '' !== $args_event['end_time'] ) {
 				$event .= '<span class="snippet-label-img">' . esc_attr( stripslashes( $args_event['end_time'] ) ) . '</span>';
 			}
-			$event .= ' <div class="snippet-data-img"> <span itemprop="endDate" datetime="' . esc_attr( $event_end_date ) . 'T00:00-00:00">' . esc_attr( $event_end_date ) . '</span></div><div class="snippet-clear"></div>';
+			$event .= ' <div class="snippet-data-img"> <time itemprop="endDate" datetime="' . esc_attr( aiosrs_get_iso_date( $event_end_date ) ) . '">' . esc_html( $event_end_date ) . '</time></div><div class="snippet-clear"></div>';
 		}
 		if ( '' !== trim( $event_description ) ) {
 			if ( '' !== $args_event['event_desc'] ) {
