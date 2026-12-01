@@ -164,11 +164,11 @@ function display_rich_snippet( $content ) {
 			$review .= '<div class="aio-info">';
 		}
 		if ( '' !== trim( $reviewer ) ) {
+			$review .= '<span itemprop="author" itemscope itemtype="https://schema.org/Person">';
 			if ( '' !== $args_review['item_reviewer'] ) {
-				$review .= '<span itemprop="author" itemscope itemtype="https://schema.org/Person">';
-			}
 				$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $args_review['item_reviewer'] ) ) . '</div>';
-			$review     .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $reviewer ) ) . '</span></div></span>';
+			}
+			$review .= " <div class='snippet-data'><span itemprop='name'>" . esc_attr( stripslashes( $reviewer ) ) . '</span></div></span>';
 		}
 		if ( isset( $args_review['review_date'] ) ) {
 			if ( '' !== $args_review['review_date'] ) {
@@ -263,8 +263,9 @@ function display_rich_snippet( $content ) {
 
 				if ( '' !== trim( $item_pro_price ) ) {
 
+					$review .= '<div class="offer_sec" itemprop="offers" itemscope itemtype="https://schema.org/Offer">';
 					if ( '' !== $item_product['product_price'] ) {
-						$review .= '<div class="offer_sec" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><div class="snippet-label">' . esc_attr( stripslashes( $item_product['product_price'] ) ) . '</div>';
+						$review .= '<div class="snippet-label">' . esc_attr( stripslashes( $item_product['product_price'] ) ) . '</div>';
 					}
 					$review .= '<div class="snippet-data">
 						<span itemprop="priceCurrency">' . esc_attr( $item_pro_cur ) . '</span><span itemprop="price"> ' . esc_attr( $item_pro_price ) . '</span></div>';
@@ -273,7 +274,7 @@ function display_rich_snippet( $content ) {
 						if ( '' !== $item_product['product_avail'] ) {
 							$review .= '<div class="snippet-label">' . esc_attr( stripslashes( $item_product['product_avail'] ) ) . '</div>';
 						}
-						$review .= ' <div class="snippet-data"> <span itemprop="availability" content="' . esc_attr( $item_pro_status ) . '">' . esc_attr( $availability ) . '</span></span></div>';
+						$review .= ' <div class="snippet-data"> <span itemprop="availability" content="' . esc_attr( $item_pro_status ) . '">' . esc_attr( $availability ) . '</span></div>';
 					}
 					$review .= '</div>';
 				}
@@ -395,31 +396,38 @@ function display_rich_snippet( $content ) {
 			<meta itemprop="url" content="' . esc_attr( $event_ticket_url ) . '">
 			<div class="snippet-clear"></div>';
 		}
-		if ( '' !== trim( $event_org ) ) {
-			if ( '' !== $args_event['event_location'] ) {
+		$has_event_address  = '' !== trim( $event_street ) || '' !== trim( $event_local ) || '' !== trim( $event_region ) || '' !== trim( $event_postal_code );
+		$has_event_location = '' !== trim( $event_org ) || $has_event_address;
+		if ( $has_event_location ) {
+			if ( '' !== trim( $event_org ) && '' !== $args_event['event_location'] ) {
 				$event .= '<span class="snippet-label-img">' . esc_attr( stripslashes( $args_event['event_location'] ) ) . '</span>';
 			}
 			$event .= ' <div class="snippet-data-img">
-				​<span itemprop="location" itemscope itemtype="https://schema.org/Place">
+				​<span itemprop="location" itemscope itemtype="https://schema.org/Place">';
+			if ( '' !== trim( $event_org ) ) {
+				$event .= '
 							<span itemprop="name">' . esc_attr( $event_org ) . '</span>,';
-		}
-		if ( '' !== trim( $event_street ) ) {
-			$event .= '<span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+			}
+			if ( $has_event_address ) {
+				$event .= '<span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">';
+				if ( '' !== trim( $event_street ) ) {
+					$event .= '
 							  <span itemprop="streetAddress">' . esc_attr( $event_street ) . '</span>,';
-		}
-		if ( '' !== trim( $event_local ) ) {
-			$event .= '<span itemprop="addressLocality">' . esc_attr( $event_local ) . '</span>,';
-		}
-		if ( '' !== trim( $event_region ) ) {
-			$event .= '<span itemprop="addressRegion">' . esc_attr( $event_region ) . '</span>';
-		}
-		if ( '' !== trim( $event_postal_code ) ) {
-			$event .= '-<span itemprop="postalCode">' . esc_attr( $event_postal_code ) . '</span>';
-		}
-		$event .= '</span>';
-
-		$event .= '</span>
+				}
+				if ( '' !== trim( $event_local ) ) {
+					$event .= '<span itemprop="addressLocality">' . esc_attr( $event_local ) . '</span>,';
+				}
+				if ( '' !== trim( $event_region ) ) {
+					$event .= '<span itemprop="addressRegion">' . esc_attr( $event_region ) . '</span>';
+				}
+				if ( '' !== trim( $event_postal_code ) ) {
+					$event .= '-<span itemprop="postalCode">' . esc_attr( $event_postal_code ) . '</span>';
+				}
+				$event .= '</span>';
+			}
+			$event .= '</span>
 			</div><div class="snippet-clear"></div>';
+		}
 
 		if ( '' !== trim( $event_start_date ) ) {
 			if ( '' !== $args_event['start_time'] ) {
@@ -446,7 +454,7 @@ function display_rich_snippet( $content ) {
 				$event .= '<span class="snippet-label-img">' . esc_attr( stripslashes( $args_event['events_price'] ) ) . '</span>';
 			}
 			$event .= '<div class="snippet-data-img"> <span itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-			<span itemprop="priceCurrency">' . esc_attr( $event_cur ) . '</span><span itemprop="price">  ' . esc_attr( $event_price ) . '</span><br><a itemprop="url" href="' . esc_url( $event_ticket_url ) . '">Buy Tickets</a></div><div class="snippet-clear"></div>';
+			<span itemprop="priceCurrency">' . esc_attr( $event_cur ) . '</span><span itemprop="price">  ' . esc_attr( $event_price ) . '</span><br><a itemprop="url" href="' . esc_url( $event_ticket_url ) . '">Buy Tickets</a></span></div><div class="snippet-clear"></div>';
 		}
 
 		$event .= '</div>
@@ -612,12 +620,14 @@ function display_rich_snippet( $content ) {
 		// Set a default value for $availability.
 		$availability = '';
 		$product     .= '<div id="snippet-box" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
-		if ( '' !== $args_product['snippet_title'] ) {
+		$has_product_title = '' !== $args_product['snippet_title'];
+		if ( $has_product_title ) {
 			$product .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_product['snippet_title'] ) );
 		}
 		$product .= bsf_do_rating();
-
-		$product       .= '</div>';
+		if ( $has_product_title ) {
+			$product .= '</div>';
+		}
 		$product       .= '<div  itemscope itemtype="https://schema.org/Product">';
 		$product_rating = get_post_meta( $post->ID, '_bsf_product_rating', true );
 		$product_brand  = get_post_meta( $post->ID, '_bsf_product_brand', true );
@@ -672,7 +682,7 @@ function display_rich_snippet( $content ) {
 		}
 		$product .= '<div class="snippet-data-img">';
 		$product .= '<span itemprop="ratingValue">' . average_rating() . '</span>';
-		$product .= ' based on <span class="rating-count" itemprop="reviewCount">' . rating_count() . '</span> votes </span></div></div><div class="snippet-clear"></div>';
+		$product .= ' based on <span class="rating-count" itemprop="reviewCount">' . rating_count() . '</span> votes </div></div><div class="snippet-clear"></div>';
 
 		if ( '' !== trim( $product_brand ) ) {
 			if ( '' !== $args_product['product_brand'] ) {
@@ -688,8 +698,9 @@ function display_rich_snippet( $content ) {
 		}
 
 		if ( '' !== trim( $product_price ) ) {
+			$product .= '<div class="offer_sec" itemprop="offers" itemscope itemtype="https://schema.org/Offer">';
 			if ( '' !== $args_product['product_price'] ) {
-				$product .= '<div class="offer_sec" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><div class="snippet-label-img">' . esc_attr( stripslashes( $args_product['product_price'] ) ) . '</div>';
+				$product .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_product['product_price'] ) ) . '</div>';
 			}
 			$product .= '<div class="snippet-data-img">
 			<span itemprop="priceCurrency">' . esc_attr( $product_cur ) . '</span><span itemprop="price">  ' . esc_attr( $product_price ) . '</span></div>';
@@ -698,7 +709,7 @@ function display_rich_snippet( $content ) {
 				if ( '' !== $args_product['product_avail'] ) {
 					$product .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_product['product_avail'] ) ) . '</div>';
 				}
-				$product .= ' <div class="snippet-data-img"> <span itemprop="availability" content="' . esc_attr( $product_status ) . '">' . esc_attr( $availability ) . '</span></span></div><div class="snippet-clear"></div>';
+				$product .= ' <div class="snippet-data-img"> <span itemprop="availability" content="' . esc_attr( $product_status ) . '">' . esc_attr( $availability ) . '</span></div><div class="snippet-clear"></div>';
 			}
 			$product .= '</div><div class="snippet-clear"></div>';
 		}
@@ -717,8 +728,8 @@ function display_rich_snippet( $content ) {
 		if ( '' !== $args_recipe['snippet_title'] ) {
 			$recipe .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_recipe['snippet_title'] ) );
 			$recipe .= bsf_do_rating();
+			$recipe .= '</div>';
 		}
-		$recipe            .= '</div>';
 		$recipe            .= '<div itemscope itemtype="https://schema.org/Recipe">';
 		$recipes_name       = get_post_meta( $post->ID, '_bsf_recipes_name', true );
 		$authors_name       = get_post_meta( $post->ID, '_bsf_authors_name', true );
@@ -804,12 +815,15 @@ function display_rich_snippet( $content ) {
 		$software  = '';
 
 		$software .= '<div id="snippet-box" class="snippet-type-' . esc_attr( $type ) . '" style="background:' . esc_attr( $args_color['snippet_box_bg'] ) . '; color:' . esc_attr( $args_color['snippet_box_color'] ) . '; border:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">';
-		if ( '' !== $args_soft['snippet_title'] ) {
+		$has_software_title = '' !== $args_soft['snippet_title'];
+		if ( $has_software_title ) {
 			$software .= '<div class="snippet-title" style="background:' . esc_attr( $args_color['snippet_title_bg'] ) . '; color:' . esc_attr( $args_color['snippet_title_color'] ) . '; border-bottom:1px solid ' . esc_attr( $args_color['snippet_border'] ) . ';">' . esc_attr( stripslashes( $args_soft['snippet_title'] ) );
 		}
 
 		$software .= bsf_do_rating();
-		$software .= '</div>';
+		if ( $has_software_title ) {
+			$software .= '</div>';
+		}
 
 		$software        .= '<div itemscope itemtype="https://schema.org/SoftwareApplication">';
 		$software_rating  = get_post_meta( $post->ID, '_bsf_software_rating', true );
@@ -852,7 +866,7 @@ function display_rich_snippet( $content ) {
 			$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_soft['software_agr'] ) ) . '</div>';
 		$software     .= '<div class="snippet-data-img">';
 		$software     .= '<span itemprop="ratingValue">' . average_rating() . '</span>';
-		$software     .= ' based on <span class="rating-count" itemprop="reviewCount">' . rating_count() . '</span> votes </span></div></div><div class="snippet-clear"></div>';
+		$software     .= ' based on <span class="rating-count" itemprop="reviewCount">' . rating_count() . '</span> votes </div></div><div class="snippet-clear"></div>';
 
 		if ( '' !== trim( $software_name ) ) {
 			if ( '' !== $args_soft['software_name'] ) {
@@ -875,7 +889,7 @@ function display_rich_snippet( $content ) {
 				$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_soft['software_price'] ) ) . '</div>';
 			}
 			$software .= '<div class="snippet-data-img"> <span itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-			<span itemprop="priceCurrency">' . esc_attr( $software_cur ) . '</span> <span itemprop="price"> ' . esc_attr( $software_price ) . '</span></div><div class="snippet-clear"></div>';
+			<span itemprop="priceCurrency">' . esc_attr( $software_cur ) . '</span> <span itemprop="price"> ' . esc_attr( $software_price ) . '</span></span></div><div class="snippet-clear"></div>';
 
 		}
 		if ( '' !== trim( $software_desc ) ) {
@@ -1018,7 +1032,7 @@ function display_rich_snippet( $content ) {
 			$video .= '<meta itemprop="uploadDate" content="' . esc_attr( $upload_date ) . '">';
 		}
 
-		$video .= '</div></div></div><div class="snippet-clear"></div>';
+		$video .= '</div></div><div class="snippet-clear"></div>';
 
 		return ( is_single() || is_page() ) ? $content . $video : $content;
 	} elseif ( '10' === $type ) {
