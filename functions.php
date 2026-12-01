@@ -61,6 +61,37 @@ function bsf_initialize_bsf_meta_boxes() {
 	}
 }
 /**
+ * Decide whether the snippet box should be appended to this the_content call.
+ *
+ * The box is only added on single posts and pages, and never to content that
+ * already contains it, to content filtered while the <head> is printed (for
+ * example meta descriptions built by SEO plugins) or to generated excerpts.
+ * This prevents duplicate id="snippet-box" elements and duplicate schema.
+ *
+ * @since x.x.x
+ *
+ * @param string  $content Content passed to the_content.
+ * @param WP_Post $post    Current post.
+ * @return bool True when the snippet box should be appended.
+ */
+function aiosrs_should_display_snippet( $content, $post ) {
+	$should_display = ( is_single() || is_page() )
+		&& false === strpos( (string) $content, 'id="snippet-box"' )
+		&& ! doing_action( 'wp_head' )
+		&& ! doing_filter( 'get_the_excerpt' );
+
+	/**
+	 * Filters whether the rich snippet box is appended to the content.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param bool    $should_display Whether to append the snippet box.
+	 * @param string  $content        Content passed to the_content.
+	 * @param WP_Post $post           Current post.
+	 */
+	return (bool) apply_filters( 'aiosrs_should_display_snippet', $should_display, $content, $post );
+}
+/**
  * Function to display the rich snippet output below the content.
  *
  * @param string $content Content.
@@ -70,6 +101,10 @@ function display_rich_snippet( $content ) {
 
 	// Bail early when the_content runs outside a post context (widgets, REST, CLI).
 	if ( ! $post instanceof WP_Post ) {
+		return $content;
+	}
+
+	if ( ! aiosrs_should_display_snippet( $content, $post ) ) {
 		return $content;
 	}
 
