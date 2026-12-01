@@ -6,7 +6,8 @@
  * Author URI: https://www.brainstormforce.com
  * Description: Welcome to the Schema - All In One Schema Rich Snippets! You can now easily add schema markup on various * pages and posts of your website. Implement schema types such as Review, Events, Recipes, Article, Products, Services * *etc.
  * Version: 1.7.9
- * Text Domain: rich-snippets
+ * Text Domain: all-in-one-schemaorg-rich-snippets
+ * Domain Path: /languages
  * License: GPL2
  *
  * @package AIOSRS.
@@ -107,7 +108,7 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 		 */
 		public function register_custom_menu_page() {
 			require_once plugin_dir_path( __FILE__ ) . 'admin/index.php';
-			$page = add_menu_page( __( 'All in One Rich Snippets Dashboard', 'rich-snippets' ), __( 'Rich Snippets', 'rich-snippets' ), 'manage_options', 'rich_snippet_dashboard', 'rich_snippet_dashboard', 'div' );
+			$page = add_menu_page( __( 'All in One Rich Snippets Dashboard', 'all-in-one-schemaorg-rich-snippets' ), __( 'Rich Snippets', 'all-in-one-schemaorg-rich-snippets' ), 'manage_options', 'rich_snippet_dashboard', 'rich_snippet_dashboard', 'div' );
 			// Process the dashboard forms only when this plugin's own screen is loaded.
 			add_action( 'load-' . $page, 'aiosrs_handle_dashboard_requests' );
 			// Call the function to print the stylesheets and javascripts in only this plugins admin area.
@@ -253,10 +254,43 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 		}
 		/**
 		 * Translation.
+		 *
+		 * Loads translations for the all-in-one-schemaorg-rich-snippets text
+		 * domain, which matches the plugin slug used by translate.wordpress.org
+		 * language packs, with the bundled languages/ folder as a fallback.
+		 *
+		 * Custom translation files created for the old rich-snippets text domain
+		 * (rich-snippets-{locale}.mo in wp-content/languages) are still used, and
+		 * take priority, so site owners keep their own translations.
 		 */
 		public function rich_snippet_translation() {
-			// Load Translation File.
-			load_plugin_textdomain( 'rich-snippets', false, basename( dirname( __FILE__ ) ) . '/lang/' );
+			$domain   = 'all-in-one-schemaorg-rich-snippets';
+			$rel_path = dirname( plugin_basename( __FILE__ ) ) . '/languages/';
+
+			// Register the bundled folder for just-in-time loading.
+			load_plugin_textdomain( $domain, false, $rel_path );
+
+			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
+
+			$legacy_files = array_filter(
+				array(
+					WP_LANG_DIR . '/plugins/rich-snippets-' . $locale . '.mo',
+					WP_LANG_DIR . '/rich-snippets-' . $locale . '.mo',
+				),
+				'is_readable'
+			);
+			if ( empty( $legacy_files ) ) {
+				return;
+			}
+
+			// The first loaded file wins, so load the site's own legacy translations first.
+			foreach ( $legacy_files as $legacy_file ) {
+				load_textdomain( $domain, $legacy_file, $locale );
+			}
+
+			// Loading a file explicitly skips just-in-time loading, so load the regular files too.
+			load_textdomain( $domain, WP_LANG_DIR . '/plugins/' . $domain . '-' . $locale . '.mo', $locale );
+			load_textdomain( $domain, WP_PLUGIN_DIR . '/' . $rel_path . $domain . '-' . $locale . '.mo', $locale );
 		}
 		/**
 		 * Register_bsf_settings.
@@ -292,11 +326,11 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 		 */
 		public function submit_request() {
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( __( 'Unauthorized access.', 'rich-snippets' ) );
+				wp_send_json_error( __( 'Unauthorized access.', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 
 			if ( ! isset( $_POST['aiosrs_support_form_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aiosrs_support_form_nonce'] ) ), 'aiosrs_support_form' ) ) {
-				wp_send_json_error( __( 'Security check failed.', 'rich-snippets' ) );
+				wp_send_json_error( __( 'Security check failed.', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 
 			$to       = 'Brainstorm Force <support@bsf.io>';
@@ -365,9 +399,9 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 			$headers  .= 'From:' . $safe_name . '<' . $safe_from . '>' . "\r\n";
 			$result    = wp_mail( $to, $subject, wp_kses_post( $html ), $headers );
 			if ( $result ) {
-				wp_send_json_success( __( 'Thank you!', 'rich-snippets' ) );
+				wp_send_json_success( __( 'Thank you!', 'all-in-one-schemaorg-rich-snippets' ) );
 			} else {
-				wp_send_json_error( __( 'Something went wrong!', 'rich-snippets' ) );
+				wp_send_json_error( __( 'Something went wrong!', 'all-in-one-schemaorg-rich-snippets' ) );
 			}
 		}
 		/**
@@ -398,11 +432,11 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 					$color_saved      = bsf_save_option( 'bsf_custom', $color_opt );
 
 					if ( 'unchanged' === $color_saved ) {
-						wp_send_json_success( __( 'No changes to save.', 'rich-snippets' ) );
+						wp_send_json_success( __( 'No changes to save.', 'all-in-one-schemaorg-rich-snippets' ) );
 					} elseif ( $color_saved ) {
-						wp_send_json_success( __( 'Settings saved !', 'rich-snippets' ) );
+						wp_send_json_success( __( 'Settings saved !', 'all-in-one-schemaorg-rich-snippets' ) );
 					} else {
-						wp_send_json_error( __( 'Error occured. Settings were not saved !', 'rich-snippets' ) );
+						wp_send_json_error( __( 'Error occured. Settings were not saved !', 'all-in-one-schemaorg-rich-snippets' ) );
 					}
 				}
 			}
