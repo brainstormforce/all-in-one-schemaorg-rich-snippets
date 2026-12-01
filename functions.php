@@ -615,7 +615,7 @@ function display_rich_snippet( $content ) {
 		}
 		$product .= '<div class="aio-info">';
 		if ( '' != trim( $product_rating ) ) {
-			if ( '' != $args_product['product_brand'] ) {
+			if ( '' !== $args_product['product_rating'] ) {
 				$product .= '<div class="snippet-label-img">' . esc_html( $args_product['product_rating'] ) . '</div>';
 			}
 			$product            .= '<div class="snippet-data-img"><span class="star-img">';
@@ -1374,8 +1374,8 @@ function bsf_is_rateable_post( $post_id ) {
 function bsf_add_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
-
-		return;
+		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
@@ -1422,8 +1422,8 @@ function bsf_add_rating() {
 function bsf_update_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
-
-		return;
+		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
@@ -1555,9 +1555,11 @@ add_action( 'admin_footer', 'show_nps_notice' );
 /**
  * Bsf_display_rating.
  *
- * @param string $n N.
+ * @param int|string $n Previous rating of the visitor (1-5).
  */
 function bsf_display_rating( $n ) {
+		// Stored ratings may come back as strings; compare as integers so the previous star is pre-selected.
+		$n = (int) $n;
 
 		global $post;
 		$rating         = '<span class="ratings"><div class="star-blocks">';
