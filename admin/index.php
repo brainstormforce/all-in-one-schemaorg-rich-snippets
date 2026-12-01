@@ -1,13 +1,12 @@
 <?php
 /**
- * Start object buffering to supress warning messages.
+ * Admin dashboard for the plugin settings.
  *
  * @package Schema - All In One Schema Rich Snippets.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-ob_start();
 if ( is_admin() ) {
 	add_action( 'admin_footer', 'add_footer_script' );
 }
@@ -64,25 +63,25 @@ function rich_snippet_dashboard() {
 	if ( isset( $args_event['event_desc'] ) ) {
 		$event_desc = $args_event['event_desc'];
 	} else {
-		$event_desc = null;
+		$event_desc = '';
 	}
 
 	if ( isset( $args_recipe['author_name'] ) ) {
 		$author_name = $args_recipe['author_name'];
 	} else {
-		$author_name = null;
+		$author_name = '';
 	}
 
 	if ( isset( $args_recipe['recipe_desc'] ) ) {
 		$recipe_desc = $args_recipe['recipe_desc'];
 	} else {
-		$recipe_desc = null;
+		$recipe_desc = '';
 	}
 
 	if ( isset( $args_service['provider_location'] ) ) {
 		$provider_location = $args_service['provider_location'];
 	} else {
-		$provider_location = null;
+		$provider_location = '';
 	}
 
 	$args_color = get_option( 'bsf_custom' );
@@ -980,169 +979,6 @@ function rich_snippet_dashboard() {
    	});
 </script>';
 }
-// Update options.
-if ( isset( $_POST['setting_analytics_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_analytics_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_analytics_nonce_field'] ) ), 'snippet_analytics_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		if ( isset( $_POST['aiosrs_usage_optin'] ) ) {
-			update_option( 'aiosrs_usage_optin', 'yes' );
-		} else {
-			update_option( 'aiosrs_usage_optin', 'no' );
-		}
-	}
-}
-if ( isset( $_POST['setting_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_woocommerce_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_woocommerce_nonce_field'] ) ), 'snippet_woocommerce_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = null;
-		if ( isset( $_POST['woocommerce_option'] ) ) {
-			$args = true;
-		} else {
-			$args = false;
-		}
-		update_option( 'bsf_woocom_init_setting', 'done' );
-		$status = bsf_save_option( 'bsf_woocom_setting', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['item_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_review_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_review_nonce_field'] ) ), 'snippet_review_form_action' ) || ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'review_title', 'item_reviewer', 'review_date', 'item_name', 'item_rating' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_review', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['event_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_event_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_event_nonce_field'] ) ), 'snippet_event_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'event_title', 'event_location', 'event_performer', 'start_time', 'end_time', 'event_desc', 'events_price' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_event', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['person_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_person_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_person_nonce_field'] ) ), 'snippet_person_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'person_name', 'person_nickname', 'person_job_title', 'person_website', 'person_company', 'person_address' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_person', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['product_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_product_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_product_nonce_field'] ) ), 'snippet_product_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'product_rating', 'product_brand', 'product_name', 'product_agr', 'product_price', 'product_avail' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_product', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['recipe_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_recipe_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_recipe_nonce_field'] ) ), 'snippet_recipe_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'recipe_name', 'author_name', 'recipe_pub', 'recipe_prep', 'recipe_cook', 'recipe_time', 'recipe_desc', 'recipe_rating' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_recipe', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['software_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_soft_app_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_soft_app_nonce_field'] ) ), 'snippet_soft_app_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'software_rating', 'software_agr', 'software_price', 'software_name', 'software_os', 'software_website' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_software', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['video_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_video_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_video_nonce_field'] ) ), 'snippet_video_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'video_title', 'video_desc', 'video_time', 'video_date' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_video', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['article_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_article_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_article_nonce_field'] ) ), 'snippet_article_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'article_name', 'article_author', 'article_desc', 'article_image', 'article_publisher', 'article_publisher_logo' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_article', $args );
-		display_status( $status );
-	}
-}
-if ( isset( $_POST['service_submit'] ) ) {
-	if ( ! isset( $_POST['snippet_service_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_service_nonce_field'] ) ), 'snippet_service_form_action' ) || ! current_user_can( 'manage_options' )
-		) {
-		wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
-	} else {
-		$args = array(); // Defining the $args variable.
-		foreach ( array( 'snippet_title', 'service_type', 'service_area', 'service_desc', 'service_provider_name', 'provider_location', 'service_rating', 'service_channel', 'service_url_link' ) as $option ) {
-			if ( isset( $_POST[ $option ] ) ) {
-				$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
-			}
-		}
-		$status = bsf_save_option( 'bsf_service', $args );
-		display_status( $status );
-	}
-}
 /**
  * Display status.
  *
@@ -1150,66 +986,257 @@ if ( isset( $_POST['service_submit'] ) ) {
  * false. A plain truthy value is still treated as a successful save so any
  * existing caller keeps working.
  *
+ * The notice is printed on admin_notices so it appears in the normal notice
+ * area instead of before the page markup.
+ *
  * @param  string|bool $status .
  */
 function display_status( $status ) {
 	if ( 'unchanged' === $status ) {
-		echo '<div class="notice notice-info"><p>' . esc_html__( 'No changes to save.', 'rich-snippets' ) . '</p></div>';
+		$notice = '<div class="notice notice-info"><p>' . esc_html__( 'No changes to save.', 'rich-snippets' ) . '</p></div>';
 	} elseif ( $status ) {
-		echo '<div class="updated"><p>' . esc_html__( 'Success! Your changes were successfully saved!', 'rich-snippets' ) . '</p></div>';
+		$notice = '<div class="updated"><p>' . esc_html__( 'Success! Your changes were successfully saved!', 'rich-snippets' ) . '</p></div>';
 	} else {
-		echo '<div class="error"><p>' . esc_html__( 'Sorry, Your changes are not saved!', 'rich-snippets' ) . '</p></div>';
+		$notice = '<div class="error"><p>' . esc_html__( 'Sorry, Your changes are not saved!', 'rich-snippets' ) . '</p></div>';
 	}
+
+	// Called after the notice area was printed: output in place, as before.
+	if ( did_action( 'admin_notices' ) ) {
+		echo wp_kses_post( $notice );
+		return;
+	}
+
+	add_action(
+		'admin_notices',
+		static function () use ( $notice ) {
+			echo wp_kses_post( $notice );
+		}
+	);
 }
-if ( isset( $_GET['action'] ) ) {
-	if ( 'reset' === sanitize_text_field( wp_unslash( $_GET['action'] ) ) && isset( $_GET['nonce'] ) && current_user_can( 'manage_options' ) ) {
-		$option_to_reset = sanitize_text_field( wp_unslash( $_GET['options'] ) );
-		$nonce_value     = sanitize_text_field( wp_unslash( $_GET['nonce'] ) );
-		$nonce_verified  = false;
+/**
+ * Handle the dashboard form submissions and the reset links.
+ *
+ * Hooked to the dashboard page's load- action, so the handlers only run for
+ * requests to this plugin's own screen and never for other admin forms that
+ * happen to use the same field names.
+ *
+ * @since x.x.x
+ *
+ * @return void
+ */
+function aiosrs_handle_dashboard_requests() {
+	if ( isset( $_POST['setting_analytics_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_analytics_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_analytics_nonce_field'] ) ), 'snippet_analytics_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			if ( isset( $_POST['aiosrs_usage_optin'] ) ) {
+				update_option( 'aiosrs_usage_optin', 'yes' );
+			} else {
+				update_option( 'aiosrs_usage_optin', 'no' );
+			}
+		}
+	}
+	if ( isset( $_POST['setting_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_woocommerce_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_woocommerce_nonce_field'] ) ), 'snippet_woocommerce_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = null;
+			if ( isset( $_POST['woocommerce_option'] ) ) {
+				$args = true;
+			} else {
+				$args = false;
+			}
+			update_option( 'bsf_woocom_init_setting', 'done' );
+			$status = bsf_save_option( 'bsf_woocom_setting', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['item_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_review_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_review_nonce_field'] ) ), 'snippet_review_form_action' ) || ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'review_title', 'item_reviewer', 'review_date', 'item_name', 'item_rating' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_review', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['event_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_event_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_event_nonce_field'] ) ), 'snippet_event_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'event_title', 'event_location', 'event_performer', 'start_time', 'end_time', 'event_desc', 'events_price' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_event', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['person_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_person_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_person_nonce_field'] ) ), 'snippet_person_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'person_name', 'person_nickname', 'person_job_title', 'person_website', 'person_company', 'person_address' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_person', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['product_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_product_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_product_nonce_field'] ) ), 'snippet_product_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'product_rating', 'product_brand', 'product_name', 'product_agr', 'product_price', 'product_avail' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_product', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['recipe_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_recipe_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_recipe_nonce_field'] ) ), 'snippet_recipe_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'recipe_name', 'author_name', 'recipe_pub', 'recipe_prep', 'recipe_cook', 'recipe_time', 'recipe_desc', 'recipe_rating' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_recipe', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['software_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_soft_app_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_soft_app_nonce_field'] ) ), 'snippet_soft_app_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'software_rating', 'software_agr', 'software_price', 'software_name', 'software_os', 'software_website' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_software', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['video_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_video_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_video_nonce_field'] ) ), 'snippet_video_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'video_title', 'video_desc', 'video_time', 'video_date' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_video', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['article_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_article_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_article_nonce_field'] ) ), 'snippet_article_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'article_name', 'article_author', 'article_desc', 'article_image', 'article_publisher', 'article_publisher_logo' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_article', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_POST['service_submit'] ) ) {
+		if ( ! isset( $_POST['snippet_service_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['snippet_service_nonce_field'] ) ), 'snippet_service_form_action' ) || ! current_user_can( 'manage_options' )
+			) {
+			wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'rich-snippets' ) );
+		} else {
+			$args = array(); // Defining the $args variable.
+			foreach ( array( 'snippet_title', 'service_type', 'service_area', 'service_desc', 'service_provider_name', 'provider_location', 'service_rating', 'service_channel', 'service_url_link' ) as $option ) {
+				if ( isset( $_POST[ $option ] ) ) {
+					$args[ $option ] = sanitize_text_field( $_POST[ $option ] );
+				}
+			}
+			$status = bsf_save_option( 'bsf_service', $args );
+			display_status( $status );
+		}
+	}
+	if ( isset( $_GET['action'] ) ) {
+		if ( 'reset' === sanitize_text_field( wp_unslash( $_GET['action'] ) ) && isset( $_GET['nonce'], $_GET['options'] ) && current_user_can( 'manage_options' ) ) {
+			$option_to_reset = sanitize_text_field( wp_unslash( $_GET['options'] ) );
+			$nonce_value     = sanitize_text_field( wp_unslash( $_GET['nonce'] ) );
+			$nonce_verified  = false;
 
-		if ( 'review' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_item_nonce' ) ) {
-			delete_option( 'bsf_review' );
-			$nonce_verified = true;
-		}
-		if ( 'event' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_event_nonce' ) ) {
-			delete_option( 'bsf_event' );
-			$nonce_verified = true;
-		}
-		if ( 'person' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_person_nonce' ) ) {
-			delete_option( 'bsf_person' );
-			$nonce_verified = true;
-		}
-		if ( 'product' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_product_nonce' ) ) {
-			delete_option( 'bsf_product' );
-			$nonce_verified = true;
-		}
-		if ( 'recipe' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_recipe_nonce' ) ) {
-			delete_option( 'bsf_recipe' );
-			$nonce_verified = true;
-		}
-		if ( 'software' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_software_nonce' ) ) {
-			delete_option( 'bsf_software' );
-			$nonce_verified = true;
-		}
-		if ( 'video' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_video_nonce' ) ) {
-			delete_option( 'bsf_video' );
-			$nonce_verified = true;
-		}
-		if ( 'article' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_article_nonce' ) ) {
-			delete_option( 'bsf_article' );
-			$nonce_verified = true;
-		}
-		if ( 'service' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_service_nonce' ) ) {
-			delete_option( 'bsf_service' );
-			$nonce_verified = true;
-		}
-		if ( 'color' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_color_nonce' ) ) {
-			delete_option( 'bsf_custom' );
-			$nonce_verified = true;
-		}
+			if ( 'review' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_item_nonce' ) ) {
+				delete_option( 'bsf_review' );
+				$nonce_verified = true;
+			}
+			if ( 'event' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_event_nonce' ) ) {
+				delete_option( 'bsf_event' );
+				$nonce_verified = true;
+			}
+			if ( 'person' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_person_nonce' ) ) {
+				delete_option( 'bsf_person' );
+				$nonce_verified = true;
+			}
+			if ( 'product' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_product_nonce' ) ) {
+				delete_option( 'bsf_product' );
+				$nonce_verified = true;
+			}
+			if ( 'recipe' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_recipe_nonce' ) ) {
+				delete_option( 'bsf_recipe' );
+				$nonce_verified = true;
+			}
+			if ( 'software' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_software_nonce' ) ) {
+				delete_option( 'bsf_software' );
+				$nonce_verified = true;
+			}
+			if ( 'video' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_video_nonce' ) ) {
+				delete_option( 'bsf_video' );
+				$nonce_verified = true;
+			}
+			if ( 'article' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_article_nonce' ) ) {
+				delete_option( 'bsf_article' );
+				$nonce_verified = true;
+			}
+			if ( 'service' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_service_nonce' ) ) {
+				delete_option( 'bsf_service' );
+				$nonce_verified = true;
+			}
+			if ( 'color' === $option_to_reset && wp_verify_nonce( $nonce_value, 'aiosrs_color_nonce' ) ) {
+				delete_option( 'bsf_custom' );
+				$nonce_verified = true;
+			}
 
-		if ( $nonce_verified ) {
-			bsf_reset_options( $option_to_reset );
+			if ( $nonce_verified ) {
+				bsf_reset_options( $option_to_reset );
+			}
 		}
 	}
 }
