@@ -865,11 +865,12 @@ function display_rich_snippet( $content ) {
 		global $post;
 
 		if ( ! isset( $post->ID ) ) {
-			return;
+			return $content;
 		}
 
-		$args_video = get_option( 'bsf_video' );
-		$video      = '';
+		$args_video  = get_option( 'bsf_video' );
+		$video       = '';
+		$upload_date = '';
 
 		// Generate the schema structure.
 		$video_title    = get_post_meta( $post->ID, '_bsf_video_title', true );
@@ -889,8 +890,8 @@ function display_rich_snippet( $content ) {
 			if ( ! empty( $video_date ) && isset( $timezone ) ) {
 				try {
 					// Create a DateTime object from the $video_date string.
-					$datetime   = new DateTime( $video_date, new DateTimeZone( $timezone ) ); // Set the timezone to the server's timezone.
-					$uploadDate = $datetime->format( 'd-m-Y\TH:i:sP' ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+					$datetime    = new DateTime( $video_date, new DateTimeZone( $timezone ) ); // Set the timezone to the server's timezone.
+					$upload_date = $datetime->format( 'c' ); // ISO 8601, e.g. 2026-03-15T00:00:00+00:00.
 				} catch ( Exception $e ) {
 					// Log the error instead of displaying it to frontend visitors.
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -920,8 +921,16 @@ function display_rich_snippet( $content ) {
 			'thumbnailUrl' => $video_thumb,
 			'contentUrl'   => $video_url,
 			'embedUrl'     => $video_emb_url,
-			'uploadDate'   => $uploadDate, // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+			'uploadDate'   => $upload_date,
 			'duration'     => $iso_duration,
+		);
+
+		// Drop empty properties so the JSON-LD never contains "" or null values.
+		$schema = array_filter(
+			$schema,
+			static function ( $value ) {
+				return null !== $value && '' !== $value;
+			}
 		);
 
 		// Output the schema as JSON-LD only once.
@@ -971,7 +980,7 @@ function display_rich_snippet( $content ) {
 			$video .= '<meta itemprop="duration" content="' . esc_attr( $iso_duration ) . '">';
 		}
 		if ( '' !== trim( $video_date ) ) {
-			$video .= '<meta itemprop="uploadDate" content="' . esc_attr( $uploadDate ) . '">'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+			$video .= '<meta itemprop="uploadDate" content="' . esc_attr( $upload_date ) . '">';
 		}
 
 		$video .= '</div></div></div><div class="snippet-clear"></div>';
