@@ -844,8 +844,10 @@ function display_rich_snippet( $content ) {
 
 		}
 		if ( '' !== trim( $software_desc ) ) {
-			if ( '' !== $args_soft['software_desc'] ) {
-				$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_soft['software_desc'] ) ) . '</div>';
+			// The bsf_software option has no description label by default, so read it defensively.
+			$software_desc_label = isset( $args_soft['software_desc'] ) ? (string) $args_soft['software_desc'] : '';
+			if ( '' !== $software_desc_label ) {
+				$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $software_desc_label ) ) . '</div>';
 			}
 			$software .= ' <div class="snippet-data-img"> <span itemprop="description">' . esc_attr( htmlspecialchars_decode( $software_desc ) ) . '</span></div><div class="snippet-clear"></div>';
 		}
