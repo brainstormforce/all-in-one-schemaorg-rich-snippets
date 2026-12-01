@@ -47,10 +47,22 @@ function aiosrs_check_snippet_existence() {
  * Aiosrs_enque.
  */
 function aiosrs_enque() {
-	wp_enqueue_style( 'rating_style', plugin_dir_url( __FILE__ ) . 'css/jquery.rating.css', null, '1.0' );
-	wp_enqueue_script( 'jquery_rating', plugin_dir_url( __FILE__ ) . 'js/jquery.rating.min.js', array( 'jquery' ), null, false ); //phpcs:ignore:WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	wp_register_style( 'bsf_style', plugins_url( '/css/style.css', __FILE__ ), null, '1.0' );
+	global $post;
+
+	$version = defined( 'AIOSRS_PRO_VER' ) ? AIOSRS_PRO_VER : false;
+
+	wp_register_style( 'bsf_style', plugins_url( '/css/style.css', __FILE__ ), null, $version );
 	wp_enqueue_style( 'bsf_style' );
+
+	// The snippet boxes print inline jQuery, so keep jQuery available for every snippet type.
+	wp_enqueue_script( 'jquery' );
+
+	// The star rating form is only rendered for Product (6), Recipe (7) and Software Application (8).
+	$type = isset( $post->ID ) ? (string) get_post_meta( $post->ID, '_bsf_post_type', true ) : '';
+	if ( in_array( $type, array( '6', '7', '8' ), true ) ) {
+		wp_enqueue_style( 'rating_style', plugin_dir_url( __FILE__ ) . 'css/jquery.rating.css', null, $version );
+		wp_enqueue_script( 'jquery_rating', plugin_dir_url( __FILE__ ) . 'js/jquery.rating.min.js', array( 'jquery' ), $version, false );
+	}
 }
 /**
  * Bsf_initialize_bsf_meta_boxes.
