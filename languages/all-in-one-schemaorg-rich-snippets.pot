@@ -2,10 +2,10 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Schema - All In One Schema Rich Snippets 1.7.9\n"
+"Project-Id-Version: Schema - All In One Schema Rich Snippets 1.7.10\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/all-in-one-schemaorg-rich-snippets\n"
-"POT-Creation-Date: 2026-11-25 02:11:55+00:00\n"
+"POT-Creation-Date: 2026-12-02 06:42:04+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -33,39 +33,39 @@ msgid ""
 "make smarter decisions."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:280
+#: admin/bsf-analytics/class-bsf-analytics.php:279
 msgid "This will be applicable for all sites from the network."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:304
+#: admin/bsf-analytics/class-bsf-analytics.php:303
 #. translators: %s usage doc link
 msgid "Learn more."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:314
+#: admin/bsf-analytics/class-bsf-analytics.php:313
 msgid "Happy to help!"
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:325
+#: admin/bsf-analytics/class-bsf-analytics.php:324
 msgid "Skip"
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:503
+#: admin/bsf-analytics/class-bsf-analytics.php:502
 msgid "Usage Tracking"
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:548
+#: admin/bsf-analytics/class-bsf-analytics.php:547
 #. translators: %s Product title
 msgid ""
 "Help improve %s by sharing non-sensitive usage data — like PHP version and "
 "features used."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:551
+#: admin/bsf-analytics/class-bsf-analytics.php:550
 msgid " This will be applicable for all sites from the network."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:556
+#: admin/bsf-analytics/class-bsf-analytics.php:555
 msgid "Learn More."
 msgstr ""
 
@@ -147,346 +147,346 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: admin/index.php:90
+#: admin/index.php:87
 msgid "All in One Schema.org Rich Snippets - Dashboard"
 msgstr ""
 
-#: admin/index.php:95
+#: admin/index.php:92
 msgid "Configuration"
 msgstr ""
 
-#: admin/index.php:96
+#: admin/index.php:93
 msgid "Customization"
 msgstr ""
 
-#: admin/index.php:98
+#: admin/index.php:95
 msgid "FAQs"
 msgstr ""
 
-#: admin/index.php:99
+#: admin/index.php:96
 msgid "Getting Started"
 msgstr ""
 
-#: admin/index.php:106
+#: admin/index.php:103
 msgid ""
 "Choose the schema markup and update the strings you want to display on the "
 "front-end."
 msgstr ""
 
-#: admin/index.php:111 admin/index.php:152 admin/index.php:201
-#: admin/index.php:250 admin/index.php:299 admin/index.php:356
-#: admin/index.php:406 admin/index.php:447 admin/index.php:496
-#: admin/index.php:745 admin/index.php:752 admin/index.php:759
-#: admin/index.php:768 admin/index.php:775 admin/index.php:784
-#: admin/index.php:804 admin/index.php:853 admin/index.php:878
-#: admin/index.php:1300
+#: admin/index.php:108 admin/index.php:149 admin/index.php:198
+#: admin/index.php:247 admin/index.php:296 admin/index.php:353
+#: admin/index.php:403 admin/index.php:444 admin/index.php:493
+#: admin/index.php:742 admin/index.php:749 admin/index.php:756
+#: admin/index.php:765 admin/index.php:772 admin/index.php:781
+#: admin/index.php:801 admin/index.php:850 admin/index.php:875
+#: admin/index.php:1297
 msgid "Toggle panel: Frontend Options"
 msgstr ""
 
-#: admin/index.php:112 meta-boxes.php:58
+#: admin/index.php:109 meta-boxes.php:42
 msgid "Item Review"
 msgstr ""
 
-#: admin/index.php:115
+#: admin/index.php:112
 msgid ""
 "Strings to be displayed on frontend for <strong>Item Review Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:121 admin/index.php:162 admin/index.php:211
-#: admin/index.php:260 admin/index.php:309 admin/index.php:366
-#: admin/index.php:416 admin/index.php:457 admin/index.php:506
+#: admin/index.php:118 admin/index.php:159 admin/index.php:208
+#: admin/index.php:257 admin/index.php:306 admin/index.php:363
+#: admin/index.php:413 admin/index.php:454 admin/index.php:503
 msgid "Rich Snippet Title :"
 msgstr ""
 
-#: admin/index.php:125
+#: admin/index.php:122
 msgid "Reviewer :"
 msgstr ""
 
-#: admin/index.php:129
+#: admin/index.php:126
 msgid "Review Date :"
 msgstr ""
 
-#: admin/index.php:133
+#: admin/index.php:130
 msgid "Item Name :"
 msgstr ""
 
-#: admin/index.php:137
+#: admin/index.php:134
 msgid "Item Ratings :"
 msgstr ""
 
-#: admin/index.php:143 admin/index.php:192 admin/index.php:241
-#: admin/index.php:290 admin/index.php:347 admin/index.php:396
-#: admin/index.php:438 admin/index.php:487 admin/index.php:544
-#: admin/index.php:868
+#: admin/index.php:140 admin/index.php:189 admin/index.php:238
+#: admin/index.php:287 admin/index.php:344 admin/index.php:393
+#: admin/index.php:435 admin/index.php:484 admin/index.php:541
+#: admin/index.php:865
 msgid "Update "
 msgstr ""
 
-#: admin/index.php:143 admin/index.php:192 admin/index.php:241
-#: admin/index.php:290 admin/index.php:347 admin/index.php:396
-#: admin/index.php:438 admin/index.php:487 admin/index.php:544
-#: admin/index.php:833
+#: admin/index.php:140 admin/index.php:189 admin/index.php:238
+#: admin/index.php:287 admin/index.php:344 admin/index.php:393
+#: admin/index.php:435 admin/index.php:484 admin/index.php:541
+#: admin/index.php:830
 msgid "Reset "
 msgstr ""
 
-#: admin/index.php:153
+#: admin/index.php:150
 msgid "Events"
 msgstr ""
 
-#: admin/index.php:156
+#: admin/index.php:153
 msgid ""
 "Strings to be displayed on frontend for <strong>Events Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:166
+#: admin/index.php:163
 msgid "Event Title :"
 msgstr ""
 
-#: admin/index.php:170
+#: admin/index.php:167
 msgid "Event Location :"
 msgstr ""
 
-#: admin/index.php:174
+#: admin/index.php:171
 msgid "Start Time :"
 msgstr ""
 
-#: admin/index.php:178
+#: admin/index.php:175
 msgid "End Time :"
 msgstr ""
 
-#: admin/index.php:182 admin/index.php:337 admin/index.php:424
-#: admin/index.php:469 admin/index.php:518
+#: admin/index.php:179 admin/index.php:334 admin/index.php:421
+#: admin/index.php:466 admin/index.php:515
 msgid "Description :"
 msgstr ""
 
-#: admin/index.php:186
+#: admin/index.php:183
 msgid "Ticket Promotion :"
 msgstr ""
 
-#: admin/index.php:202 meta-boxes.php:66
+#: admin/index.php:199 meta-boxes.php:50
 msgid "Person"
 msgstr ""
 
-#: admin/index.php:205
+#: admin/index.php:202
 msgid ""
 "Strings to be displayed on frontend for <strong>Person's Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:215
+#: admin/index.php:212
 msgid "Person's Name :"
 msgstr ""
 
-#: admin/index.php:219
+#: admin/index.php:216
 msgid "Nick Name :"
 msgstr ""
 
-#: admin/index.php:223
+#: admin/index.php:220
 msgid "Job Title :"
 msgstr ""
 
-#: admin/index.php:227
+#: admin/index.php:224
 msgid "Home page :"
 msgstr ""
 
-#: admin/index.php:231
+#: admin/index.php:228
 msgid "Company Name :"
 msgstr ""
 
-#: admin/index.php:235
+#: admin/index.php:232
 msgid "Address :"
 msgstr ""
 
-#: admin/index.php:251 meta-boxes.php:70 meta-boxes.php:134
+#: admin/index.php:248 meta-boxes.php:54 meta-boxes.php:118
 msgid "Product"
 msgstr ""
 
-#: admin/index.php:254
+#: admin/index.php:251
 msgid ""
 "Strings to be displayed on frontend for <strong>Product Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:264 admin/index.php:370
+#: admin/index.php:261 admin/index.php:367
 msgid "Author Rating :"
 msgstr ""
 
-#: admin/index.php:268
+#: admin/index.php:265
 msgid "Brand Name :"
 msgstr ""
 
-#: admin/index.php:272
+#: admin/index.php:269
 msgid "Product Name :"
 msgstr ""
 
-#: admin/index.php:276 admin/index.php:374
+#: admin/index.php:273 admin/index.php:371
 msgid "User Rating :"
 msgstr ""
 
-#: admin/index.php:280
+#: admin/index.php:277
 msgid "Price :"
 msgstr ""
 
-#: admin/index.php:284
+#: admin/index.php:281
 msgid "Product Availability :"
 msgstr ""
 
-#: admin/index.php:300 meta-boxes.php:74 meta-boxes.php:138
+#: admin/index.php:297 meta-boxes.php:58 meta-boxes.php:122
 msgid "Recipe"
 msgstr ""
 
-#: admin/index.php:303
+#: admin/index.php:300
 msgid ""
 "Strings to be displayed on frontend for <strong>Recipe Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:313
+#: admin/index.php:310
 msgid "Recipe Name :"
 msgstr ""
 
-#: admin/index.php:317
+#: admin/index.php:314
 msgid "Author Name :"
 msgstr ""
 
-#: admin/index.php:321
+#: admin/index.php:318
 msgid "Published On : "
 msgstr ""
 
-#: admin/index.php:325
+#: admin/index.php:322
 msgid "Preparation Time:"
 msgstr ""
 
-#: admin/index.php:329
+#: admin/index.php:326
 msgid "Cook Time :"
 msgstr ""
 
-#: admin/index.php:333
+#: admin/index.php:330
 msgid "Total Time :"
 msgstr ""
 
-#: admin/index.php:341
+#: admin/index.php:338
 msgid "Average Rating:"
 msgstr ""
 
-#: admin/index.php:357 meta-boxes.php:78 meta-boxes.php:142
+#: admin/index.php:354 meta-boxes.php:62 meta-boxes.php:126
 msgid "Software Application"
 msgstr ""
 
-#: admin/index.php:360
+#: admin/index.php:357
 msgid ""
 "Strings to be displayed on frontend for <strong>Software Application Rich "
 "Snippets &mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:378
+#: admin/index.php:375
 msgid "Software Price :"
 msgstr ""
 
-#: admin/index.php:382
+#: admin/index.php:379
 msgid "Software Name:"
 msgstr ""
 
-#: admin/index.php:386
+#: admin/index.php:383
 msgid "Operating System :"
 msgstr ""
 
-#: admin/index.php:390
+#: admin/index.php:387
 msgid "Landing Page:"
 msgstr ""
 
-#: admin/index.php:407 meta-boxes.php:82 meta-boxes.php:146 meta-boxes.php:892
+#: admin/index.php:404 meta-boxes.php:66 meta-boxes.php:130 meta-boxes.php:876
 msgid "Video"
 msgstr ""
 
-#: admin/index.php:410
+#: admin/index.php:407
 msgid ""
 "Strings to be displayed on frontend for <strong>Video Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:420
+#: admin/index.php:417
 msgid "Video Title :"
 msgstr ""
 
-#: admin/index.php:428
+#: admin/index.php:425
 msgid "Video Duration :"
 msgstr ""
 
-#: admin/index.php:432
+#: admin/index.php:429
 msgid "Video Upload Date :"
 msgstr ""
 
-#: admin/index.php:448 meta-boxes.php:86
+#: admin/index.php:445 meta-boxes.php:70
 msgid "Article"
 msgstr ""
 
-#: admin/index.php:451
+#: admin/index.php:448
 msgid ""
 "Strings to be displayed on frontend for <strong>Article Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:461
+#: admin/index.php:458
 msgid "Article Name :"
 msgstr ""
 
-#: admin/index.php:465
+#: admin/index.php:462
 msgid "Author :"
 msgstr ""
 
-#: admin/index.php:473
+#: admin/index.php:470
 msgid "Image :"
 msgstr ""
 
-#: admin/index.php:477
+#: admin/index.php:474
 msgid "Publisher :"
 msgstr ""
 
-#: admin/index.php:481
+#: admin/index.php:478
 msgid "Publisher Logo :"
 msgstr ""
 
-#: admin/index.php:497 meta-boxes.php:90
+#: admin/index.php:494 meta-boxes.php:74
 msgid "Service"
 msgstr ""
 
-#: admin/index.php:500
+#: admin/index.php:497
 msgid ""
 "Strings to be displayed on frontend for <strong>Service Rich Snippets "
 "&mdash;</strong>"
 msgstr ""
 
-#: admin/index.php:510
+#: admin/index.php:507
 msgid "Service Type :"
 msgstr ""
 
-#: admin/index.php:514
+#: admin/index.php:511
 msgid "Area :"
 msgstr ""
 
-#: admin/index.php:522
+#: admin/index.php:519
 msgid "Provider Name :"
 msgstr ""
 
-#: admin/index.php:526
+#: admin/index.php:523
 msgid "Provider Location :"
 msgstr ""
 
-#: admin/index.php:530
+#: admin/index.php:527
 msgid "URL :"
 msgstr ""
 
-#: admin/index.php:534
+#: admin/index.php:531
 msgid "URL Text :"
 msgstr ""
 
-#: admin/index.php:538
+#: admin/index.php:535
 msgid "Service Rating :"
 msgstr ""
 
-#: admin/index.php:556
+#: admin/index.php:553
 msgid ""
 "Need some more schema types with automation to implement schema markup? Get "
 "the latest and premium schema markup plugin to automate the process of "
@@ -495,19 +495,19 @@ msgid ""
 "medium=configure' target='_blank'> Know more about Schema Pro.</a>"
 msgstr ""
 
-#: admin/index.php:567
+#: admin/index.php:564
 msgid "Welcome to All In One Schema Rich Snippets"
 msgstr ""
 
-#: admin/index.php:598
+#: admin/index.php:595
 msgid "How it works"
 msgstr ""
 
-#: admin/index.php:601
+#: admin/index.php:598
 msgid "Configure The Settings"
 msgstr ""
 
-#: admin/index.php:602
+#: admin/index.php:599
 msgid ""
 "Go to the “Rich Snippets” option in your WordPress dashboard. Under the "
 "Configuration tab, select your desired schema type and update the strings "
@@ -515,21 +515,21 @@ msgid ""
 "manage how your rich snippet content box will look."
 msgstr ""
 
-#: admin/index.php:603
+#: admin/index.php:600
 msgid "Add Markup To Pages"
 msgstr ""
 
-#: admin/index.php:603
+#: admin/index.php:600
 msgid ""
 "Edit the posts or pages where you wish to add rich snippets and scroll down "
 "to the “Configure Rich Snippet” meta box to add schema markup."
 msgstr ""
 
-#: admin/index.php:604
+#: admin/index.php:601
 msgid "Test Your Rich Snippets"
 msgstr ""
 
-#: admin/index.php:604
+#: admin/index.php:601
 msgid ""
 "Google Structured Data Testing is a widely used online tool to test "
 "structured data. Open the <a "
@@ -538,15 +538,15 @@ msgid ""
 "URL to test the schema markup you’ve just implemented on your webpages."
 msgstr ""
 
-#: admin/index.php:609
+#: admin/index.php:606
 msgid "Want to Automate Your Schema Markup?"
 msgstr ""
 
-#: admin/index.php:611
+#: admin/index.php:608
 msgid "Consider Schema Pro"
 msgstr ""
 
-#: admin/index.php:612
+#: admin/index.php:609
 msgid ""
 "Schema Pro is an advanced schema markup plugin that automates the process "
 "of adding schema markup on multiple pages with just a few clicks. Schema "
@@ -556,52 +556,52 @@ msgid ""
 "content</b> on your site."
 msgstr ""
 
-#: admin/index.php:685
+#: admin/index.php:682
 msgid "With Schema Pro, you can…"
 msgstr ""
 
-#: admin/index.php:695
+#: admin/index.php:692
 msgid "Testimonials"
 msgstr ""
 
-#: admin/index.php:746
+#: admin/index.php:743
 msgid "Where can I test my schema markup implementation?"
 msgstr ""
 
-#: admin/index.php:748
+#: admin/index.php:745
 msgid ""
 "You can use the standard Google Structured Data Testing Tool to test your "
 "schema markup implementation. You can also take a look at the preview of "
 "how your search result might look."
 msgstr ""
 
-#: admin/index.php:753
+#: admin/index.php:750
 msgid "Do I have to fill in all the details?"
 msgstr ""
 
-#: admin/index.php:755
+#: admin/index.php:752
 msgid ""
 "No. But, every schema type has some fields that HAVE to be filled as stated "
 "by Google. Therefore, it is recommended to fill these required fields in "
 "the schema markup you are implementing."
 msgstr ""
 
-#: admin/index.php:760
+#: admin/index.php:757
 msgid "Why does the plugin create extra content in the frontend? Can I hide it?"
 msgstr ""
 
-#: admin/index.php:762
+#: admin/index.php:759
 msgid ""
 "We understand that you don't like the content that gets displayed on your "
 "page / post. However, as per the strong recommendation of Google, MicroData "
 "should be clearly visible to the user."
 msgstr ""
 
-#: admin/index.php:763
+#: admin/index.php:760
 msgid "Here is a reference link of what Google says: "
 msgstr ""
 
-#: admin/index.php:764
+#: admin/index.php:761
 msgid ""
 "If you still do not want your schema markup to affect your frontend design, "
 "you can use %1$sSchema Pro%2$s - our advanced Schema markup plugin that is "
@@ -609,30 +609,30 @@ msgid ""
 "box to be displayed on the front-end."
 msgstr ""
 
-#: admin/index.php:769
+#: admin/index.php:766
 msgid ""
 "Does the plugin work with other plugins like WordPress SEO, WooCommerce, "
 "etc?"
 msgstr ""
 
-#: admin/index.php:771
+#: admin/index.php:768
 msgid ""
 "Well, the plugin works perfectly with most of the other plugins as the only "
 "thing \"All in One Schema.org Rich Snippets\" does is - it gives you power "
 "to add Rich Snippets MicroData to your pages and posts easily."
 msgstr ""
 
-#: admin/index.php:771
+#: admin/index.php:768
 msgid ""
 "If you come across a conflict with any other plugin, please do not hesitate "
 "to report an issue."
 msgstr ""
 
-#: admin/index.php:776
+#: admin/index.php:773
 msgid "How long will it take to show up rich snippets for my search results?"
 msgstr ""
 
-#: admin/index.php:778
+#: admin/index.php:775
 msgid ""
 "We cannot assure the time it will take to display a rich snippet for your "
 "search results. This is completely dependent on when your website is "
@@ -641,24 +641,24 @@ msgid ""
 "to be crawled and a rich snippet displayed."
 msgstr ""
 
-#: admin/index.php:779
+#: admin/index.php:776
 msgid ""
 "If rich snippets are not appearing in your search results as of yet, most "
 "probably they might start appearing as soon as Google or other search "
 "engines find your website more authoritative."
 msgstr ""
 
-#: admin/index.php:780
+#: admin/index.php:777
 msgid ""
 "Meanwhile - you can validate and see the preview of your rich snippets on "
 "%1$s[ Google Structured Data Testing Tool ]%2$s."
 msgstr ""
 
-#: admin/index.php:785
+#: admin/index.php:782
 msgid "I don't see the feature I want. How can I get it?"
 msgstr ""
 
-#: admin/index.php:787
+#: admin/index.php:784
 msgid ""
 "<a href='https://wpschema.com/contact/' target='_blank'>Get in touch</a> "
 "with us to ask if this feature is in our development roadmap. If it is not "
@@ -666,47 +666,47 @@ msgid ""
 "better, we have a couple of options for you:"
 msgstr ""
 
-#: admin/index.php:789
+#: admin/index.php:786
 msgid ""
 "Code the new feature if you are a developer and submit your code. If we "
 "include this feature in our releases, credits will be given to you."
 msgstr ""
 
-#: admin/index.php:790
+#: admin/index.php:787
 msgid ""
 "Offer a sponsorship to get this feature done for all plugin users OR "
 "request a professional customisation service."
 msgstr ""
 
-#: admin/index.php:805
+#: admin/index.php:802
 msgid "<span>Customize the look and feel of rich snippet box</span>"
 msgstr ""
 
-#: admin/index.php:812
+#: admin/index.php:809
 msgid "Box Background "
 msgstr ""
 
-#: admin/index.php:816
+#: admin/index.php:813
 msgid "Title Background"
 msgstr ""
 
-#: admin/index.php:820
+#: admin/index.php:817
 msgid "Border Color"
 msgstr ""
 
-#: admin/index.php:824
+#: admin/index.php:821
 msgid "Title Color"
 msgstr ""
 
-#: admin/index.php:828
+#: admin/index.php:825
 msgid "Snippet Text Color"
 msgstr ""
 
-#: admin/index.php:833
+#: admin/index.php:830
 msgid "Update Colors"
 msgstr ""
 
-#: admin/index.php:840
+#: admin/index.php:837
 msgid ""
 "Don&#39;t want to add a content box on the front-end? Get the latest and "
 "premium schema markup plugin that adds Google recommended JSON-LD "
@@ -715,11 +715,11 @@ msgid ""
 "medium=customize' target='_blank'> Know more about Schema Pro.</a>"
 msgstr ""
 
-#: admin/index.php:854
+#: admin/index.php:851
 msgid "WooCommerce Configuration"
 msgstr ""
 
-#: admin/index.php:858
+#: admin/index.php:855
 msgid ""
 "WooCommerce comes with Schema.org code by default and using our plugin on "
 "WooCommerce product pages does will add duplicate schema so it is not "
@@ -727,209 +727,213 @@ msgid ""
 "products, please enable this option."
 msgstr ""
 
-#: admin/index.php:863
+#: admin/index.php:860
 msgid "Enable schema on WooCommerce products"
 msgstr ""
 
-#: admin/index.php:879
+#: admin/index.php:876
 msgid "Help Us Improve Your Experience"
 msgstr ""
 
-#: admin/index.php:887
+#: admin/index.php:884
 msgid ""
 "Collect non-sensitive information from your website, such as the PHP "
 "version and features used, to help us fix bugs faster, make smarter "
 "decisions, and build features that actually matter to you. "
 msgstr ""
 
-#: admin/index.php:893
+#: admin/index.php:890
 msgid "Save "
 msgstr ""
 
-#: admin/index.php:987 admin/index.php:999 admin/index.php:1014
-#: admin/index.php:1029 admin/index.php:1044 admin/index.php:1059
-#: admin/index.php:1074 admin/index.php:1089 admin/index.php:1104
-#: admin/index.php:1119 admin/index.php:1134
+#: admin/index.php:984 admin/index.php:996 admin/index.php:1011
+#: admin/index.php:1026 admin/index.php:1041 admin/index.php:1056
+#: admin/index.php:1071 admin/index.php:1086 admin/index.php:1101
+#: admin/index.php:1116 admin/index.php:1131
 msgid "Sorry, your nonce did not verify."
 msgstr ""
 
-#: admin/index.php:1157 index.php:399
+#: admin/index.php:1154 index.php:424
 msgid "No changes to save."
 msgstr ""
 
-#: admin/index.php:1159
+#: admin/index.php:1156
 msgid "Success! Your changes were successfully saved!"
 msgstr ""
 
-#: admin/index.php:1161
+#: admin/index.php:1158
 msgid "Sorry, Your changes are not saved!"
 msgstr ""
 
-#: admin/index.php:1301
+#: admin/index.php:1298
 msgid "Get in touch with the Plugin Developers"
 msgstr ""
 
-#: admin/index.php:1305
+#: admin/index.php:1302
 msgid ""
 "Just fill out the form below and your message will be emailed to the Plugin "
 "Developers."
 msgstr ""
 
-#: admin/index.php:1307
+#: admin/index.php:1304
 msgid "Your Name:"
 msgstr ""
 
-#: admin/index.php:1309
+#: admin/index.php:1306
 msgid "Your Email:"
 msgstr ""
 
-#: admin/index.php:1311
+#: admin/index.php:1308
 msgid "Reference URL:"
 msgstr ""
 
-#: admin/index.php:1313
+#: admin/index.php:1310
 msgid "Subject:"
 msgstr ""
 
-#: admin/index.php:1324
+#: admin/index.php:1321
 msgid "Your Query in Brief:"
 msgstr ""
 
-#: admin/index.php:1328
+#: admin/index.php:1325
 msgid "Submit Request"
 msgstr ""
 
-#: functions.php:81 functions.php:319 functions.php:483 functions.php:673
-#: functions.php:924
+#: functions.php:86 functions.php:324 functions.php:488 functions.php:678
+#: functions.php:940
 msgid "Schema Information"
 msgstr ""
 
-#: functions.php:1610 functions.php:1625 functions.php:1663 functions.php:1678
+#: functions.php:1720 functions.php:1775
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: functions.php:1727 functions.php:1742 functions.php:1782 functions.php:1797
 msgid "Invalid rating request."
 msgstr ""
 
-#: functions.php:1617 functions.php:1670
+#: functions.php:1734 functions.php:1789
 msgid "Invalid rating value."
 msgstr ""
 
-#: functions.php:1633
+#: functions.php:1752
 msgid "You have already rated this item."
 msgstr ""
 
-#: functions.php:1645
+#: functions.php:1764
 msgid "Error adding your rating"
 msgstr ""
 
-#: functions.php:1647
+#: functions.php:1766
 msgid "Ratings added successfully !"
 msgstr ""
 
-#: functions.php:1700
+#: functions.php:1823
 msgid "You have already given this rating."
 msgstr ""
 
-#: functions.php:1704 functions.php:1713
+#: functions.php:1827 functions.php:1836
 msgid "Error updating your rating"
 msgstr ""
 
-#: functions.php:1707 functions.php:1715
+#: functions.php:1830 functions.php:1838
 msgid "Ratings updated successfully !"
 msgstr ""
 
-#: functions.php:1723
+#: functions.php:1846
 msgid "Rate this item"
 msgstr ""
 
-#: functions.php:1725
+#: functions.php:1848
 msgid "Rating"
 msgstr ""
 
-#: functions.php:1727
+#: functions.php:1850
 msgid "1 star"
 msgstr ""
 
-#: functions.php:1728
+#: functions.php:1851
 msgid "2 stars"
 msgstr ""
 
-#: functions.php:1729
+#: functions.php:1852
 msgid "3 stars"
 msgstr ""
 
-#: functions.php:1730
+#: functions.php:1853
 msgid "4 stars"
 msgstr ""
 
-#: functions.php:1731
+#: functions.php:1854
 msgid "5 stars"
 msgstr ""
 
-#: functions.php:1774
+#: functions.php:1897
 msgid "All In One Schema Rich Snippets"
 msgstr ""
 
-#: functions.php:1775
+#: functions.php:1898
 msgid ""
 "How likely are you to recommend All In One Schema Rich Snippets to your "
 "friends or colleagues?"
 msgstr ""
 
-#: functions.php:1777
+#: functions.php:1900
 msgid ""
 "Could you please do us a favor and give us a 5-star rating on Wordpress? It "
 "would help others choose All In One Schema Rich Snippets with confidence. "
 "Thank you!"
 msgstr ""
 
-#: functions.php:1780
+#: functions.php:1903
 msgid "Thank you for your feedback"
 msgstr ""
 
-#: functions.php:1781
+#: functions.php:1904
 msgid "We value your input. How can we improve your experience?"
 msgstr ""
 
-#: index.php:110
+#: index.php:151
 msgid "All in One Rich Snippets Dashboard"
 msgstr ""
 
-#: index.php:110
+#: index.php:151
 msgid "Rich Snippets"
 msgstr ""
 
-#: index.php:293 init.php:654
+#: index.php:318 init.php:661
 msgid "Unauthorized access."
 msgstr ""
 
-#: index.php:297 init.php:650
+#: index.php:322 init.php:657
 msgid "Security check failed."
 msgstr ""
 
-#: index.php:366
+#: index.php:391
 msgid "Thank you!"
 msgstr ""
 
-#: index.php:368
+#: index.php:393
 msgid "Something went wrong!"
 msgstr ""
 
-#: index.php:401
+#: index.php:426
 msgid "Settings saved !"
 msgstr ""
 
-#: index.php:403
+#: index.php:428
 msgid "Error occured. Settings were not saved !"
 msgstr ""
 
-#: init.php:659
+#: init.php:666
 msgid "Please Try Again"
 msgstr ""
 
-#: init.php:675
+#: init.php:682
 msgid "Remove Embed"
 msgstr ""
 
-#: init.php:681
+#: init.php:688
 #. translators: %s: $fallback
 msgid "No oEmbed Results Found for %s. View more info at"
 msgstr ""
@@ -960,569 +964,569 @@ msgstr ""
 msgid "Request failed."
 msgstr ""
 
-#: meta-boxes.php:40
+#: meta-boxes.php:24
 msgid "Configure Rich Snippet"
 msgstr ""
 
-#: meta-boxes.php:54
+#: meta-boxes.php:38
 msgid "Select what this post is about"
 msgstr ""
 
-#: meta-boxes.php:62 meta-boxes.php:130 settings.php:30
+#: meta-boxes.php:46 meta-boxes.php:114 settings.php:30
 msgid "Event"
 msgstr ""
 
-#: meta-boxes.php:98
+#: meta-boxes.php:82
 msgid "Rich Snippets - Item Review"
 msgstr ""
 
-#: meta-boxes.php:99 meta-boxes.php:352 meta-boxes.php:444 meta-boxes.php:452
-#: meta-boxes.php:530 meta-boxes.php:609 meta-boxes.php:709 meta-boxes.php:780
-#: meta-boxes.php:865 meta-boxes.php:924 meta-boxes.php:975
+#: meta-boxes.php:83 meta-boxes.php:336 meta-boxes.php:428 meta-boxes.php:436
+#: meta-boxes.php:514 meta-boxes.php:593 meta-boxes.php:693 meta-boxes.php:764
+#: meta-boxes.php:849 meta-boxes.php:908 meta-boxes.php:959
 msgid "Please provide the following information."
 msgstr ""
 
-#: meta-boxes.php:105
+#: meta-boxes.php:89
 msgid "Reviewer&rsquo;s Name "
 msgstr ""
 
-#: meta-boxes.php:106
+#: meta-boxes.php:90
 msgid "Enter the name of Item Reviewer or The Post Author."
 msgstr ""
 
-#: meta-boxes.php:112
+#: meta-boxes.php:96
 msgid "Item to be reviewed"
 msgstr ""
 
-#: meta-boxes.php:113
+#: meta-boxes.php:97
 msgid "Enter the name of the item, you are writing review about."
 msgstr ""
 
-#: meta-boxes.php:119
+#: meta-boxes.php:103
 msgid "Item Review Type"
 msgstr ""
 
-#: meta-boxes.php:120
+#: meta-boxes.php:104
 msgid "Select the item to be reviewed."
 msgstr ""
 
-#: meta-boxes.php:126
+#: meta-boxes.php:110
 msgid "Select Item type"
 msgstr ""
 
-#: meta-boxes.php:152
+#: meta-boxes.php:136
 msgid "Event Name"
 msgstr ""
 
-#: meta-boxes.php:153
+#: meta-boxes.php:137
 msgid "Enter the Event name."
 msgstr ""
 
-#: meta-boxes.php:159
+#: meta-boxes.php:143
 msgid "Event Start Date "
 msgstr ""
 
-#: meta-boxes.php:160 meta-boxes.php:408
+#: meta-boxes.php:144 meta-boxes.php:392
 msgid "Provide the Event Start Date."
 msgstr ""
 
-#: meta-boxes.php:166
+#: meta-boxes.php:150
 msgid "Event Location "
 msgstr ""
 
-#: meta-boxes.php:167 meta-boxes.php:366
+#: meta-boxes.php:151 meta-boxes.php:350
 msgid "Location Name Here"
 msgstr ""
 
-#: meta-boxes.php:174 meta-boxes.php:373 meta-boxes.php:1017
+#: meta-boxes.php:158 meta-boxes.php:357 meta-boxes.php:1001
 msgid "Street Address"
 msgstr ""
 
-#: meta-boxes.php:181 meta-boxes.php:380 meta-boxes.php:1024
+#: meta-boxes.php:165 meta-boxes.php:364 meta-boxes.php:1008
 msgid "Locality"
 msgstr ""
 
-#: meta-boxes.php:188 meta-boxes.php:387 meta-boxes.php:593 meta-boxes.php:1031
+#: meta-boxes.php:172 meta-boxes.php:371 meta-boxes.php:577 meta-boxes.php:1015
 msgid "Region"
 msgstr ""
 
-#: meta-boxes.php:195 meta-boxes.php:394 meta-boxes.php:501 meta-boxes.php:600
-#: meta-boxes.php:1038
+#: meta-boxes.php:179 meta-boxes.php:378 meta-boxes.php:485 meta-boxes.php:584
+#: meta-boxes.php:1022
 msgid "Postal Code"
 msgstr ""
 
-#: meta-boxes.php:201 meta-boxes.php:651 settings.php:64
+#: meta-boxes.php:185 meta-boxes.php:635 settings.php:64
 msgid "Product Name"
 msgstr ""
 
-#: meta-boxes.php:202
+#: meta-boxes.php:186
 msgid "Enter the Product name."
 msgstr ""
 
-#: meta-boxes.php:208 meta-boxes.php:658
+#: meta-boxes.php:192 meta-boxes.php:642
 msgid "Product Image"
 msgstr ""
 
-#: meta-boxes.php:209 meta-boxes.php:659
+#: meta-boxes.php:193 meta-boxes.php:643
 msgid ""
 "Upload the product image or select from library. Medium size is recommended "
 "(300px X 300px)"
 msgstr ""
 
-#: meta-boxes.php:215 meta-boxes.php:665
+#: meta-boxes.php:199 meta-boxes.php:649
 msgid "Product Price"
 msgstr ""
 
-#: meta-boxes.php:216 meta-boxes.php:666
+#: meta-boxes.php:200 meta-boxes.php:650
 msgid "Enter the product Price."
 msgstr ""
 
-#: meta-boxes.php:222 meta-boxes.php:428 meta-boxes.php:672
+#: meta-boxes.php:206 meta-boxes.php:412 meta-boxes.php:656
 msgid "Currency "
 msgstr ""
 
-#: meta-boxes.php:223 meta-boxes.php:429 meta-boxes.php:673 meta-boxes.php:823
+#: meta-boxes.php:207 meta-boxes.php:413 meta-boxes.php:657 meta-boxes.php:807
 msgid ""
 "Enter the Currency Code(e.g USD, INR, AUD, EUR, GBP). <a "
 "href=\"http://www.science.co.il/International/Currency-Codes.asp\" "
 "target=\"_blank\"> Know you currency code</a>"
 msgstr ""
 
-#: meta-boxes.php:229 meta-boxes.php:679
+#: meta-boxes.php:213 meta-boxes.php:663
 msgid "Availability"
 msgstr ""
 
-#: meta-boxes.php:230 meta-boxes.php:680
+#: meta-boxes.php:214 meta-boxes.php:664
 msgid "Select the products availability."
 msgstr ""
 
-#: meta-boxes.php:236 meta-boxes.php:686
+#: meta-boxes.php:220 meta-boxes.php:670
 msgid "__ Please Select __"
 msgstr ""
 
-#: meta-boxes.php:240 meta-boxes.php:690
+#: meta-boxes.php:224 meta-boxes.php:674
 msgid "Out of Stock"
 msgstr ""
 
-#: meta-boxes.php:244 meta-boxes.php:694
+#: meta-boxes.php:228 meta-boxes.php:678
 msgid "In Stock"
 msgstr ""
 
-#: meta-boxes.php:248 meta-boxes.php:698
+#: meta-boxes.php:232 meta-boxes.php:682
 msgid "In Store Only"
 msgstr ""
 
-#: meta-boxes.php:252 meta-boxes.php:702
+#: meta-boxes.php:236 meta-boxes.php:686
 msgid "Pre-Order"
 msgstr ""
 
-#: meta-boxes.php:258 meta-boxes.php:715
+#: meta-boxes.php:242 meta-boxes.php:699
 msgid "Recipe Name "
 msgstr ""
 
-#: meta-boxes.php:259 meta-boxes.php:716
+#: meta-boxes.php:243 meta-boxes.php:700
 msgid "Enter the recipe name."
 msgstr ""
 
-#: meta-boxes.php:265 meta-boxes.php:771
+#: meta-boxes.php:249 meta-boxes.php:755
 msgid "Recipe Photo"
 msgstr ""
 
-#: meta-boxes.php:266 meta-boxes.php:772
+#: meta-boxes.php:250 meta-boxes.php:756
 msgid "Upload or Select recipe photo. Medium size is recommended (300px X 300px)"
 msgstr ""
 
-#: meta-boxes.php:272 settings.php:101
+#: meta-boxes.php:256 settings.php:101
 msgid "Software Name"
 msgstr ""
 
-#: meta-boxes.php:273
+#: meta-boxes.php:257
 msgid "Enter the Software name."
 msgstr ""
 
-#: meta-boxes.php:279
+#: meta-boxes.php:263
 msgid "Software Operating System"
 msgstr ""
 
-#: meta-boxes.php:280
+#: meta-boxes.php:264
 msgid "Enter the Operating System name."
 msgstr ""
 
-#: meta-boxes.php:286
+#: meta-boxes.php:270
 msgid "Software Application Category"
 msgstr ""
 
-#: meta-boxes.php:287
+#: meta-boxes.php:271
 msgid "Enter the Application Category name."
 msgstr ""
 
-#: meta-boxes.php:293 meta-boxes.php:871
+#: meta-boxes.php:277 meta-boxes.php:855
 msgid "Video Title"
 msgstr ""
 
-#: meta-boxes.php:294 meta-boxes.php:872
+#: meta-boxes.php:278 meta-boxes.php:856
 msgid "Enter the title for this video"
 msgstr ""
 
-#: meta-boxes.php:300 meta-boxes.php:878
+#: meta-boxes.php:284 meta-boxes.php:862
 msgid "Video Description"
 msgstr ""
 
-#: meta-boxes.php:301 meta-boxes.php:879
+#: meta-boxes.php:285 meta-boxes.php:863
 msgid "Enter the brief description for this video"
 msgstr ""
 
-#: meta-boxes.php:307 meta-boxes.php:885
+#: meta-boxes.php:291 meta-boxes.php:869
 msgid "Video Thumbnail"
 msgstr ""
 
-#: meta-boxes.php:308 meta-boxes.php:886
+#: meta-boxes.php:292 meta-boxes.php:870
 msgid ""
 "Upload or select video thumbnail from gallery. Medium size is recommended "
 "(300px X 300px)"
 msgstr ""
 
-#: meta-boxes.php:314 meta-boxes.php:915 settings.php:117
+#: meta-boxes.php:298 meta-boxes.php:899 settings.php:117
 msgid "Upload Date"
 msgstr ""
 
-#: meta-boxes.php:315 meta-boxes.php:916
+#: meta-boxes.php:299 meta-boxes.php:900
 msgid "Provide the date when the video is uploaded"
 msgstr ""
 
-#: meta-boxes.php:321 meta-boxes.php:615
+#: meta-boxes.php:305 meta-boxes.php:599
 msgid "Your Rating"
 msgstr ""
 
-#: meta-boxes.php:322
+#: meta-boxes.php:306
 msgid "&nbsp;&nbsp;Rate this item (1-5)"
 msgstr ""
 
-#: meta-boxes.php:351
+#: meta-boxes.php:335
 msgid "Rich Snippets - Events"
 msgstr ""
 
-#: meta-boxes.php:358
+#: meta-boxes.php:342
 msgid "Event Title "
 msgstr ""
 
-#: meta-boxes.php:359
+#: meta-boxes.php:343
 msgid "What would be the name of the event?"
 msgstr ""
 
-#: meta-boxes.php:365
+#: meta-boxes.php:349
 msgid "Location "
 msgstr ""
 
-#: meta-boxes.php:400
+#: meta-boxes.php:384
 msgid "Description "
 msgstr ""
 
-#: meta-boxes.php:401
+#: meta-boxes.php:385
 msgid "Describe the event in short."
 msgstr ""
 
-#: meta-boxes.php:407
+#: meta-boxes.php:391
 msgid "Start Date "
 msgstr ""
 
-#: meta-boxes.php:414
+#: meta-boxes.php:398
 msgid "End Date "
 msgstr ""
 
-#: meta-boxes.php:415
+#: meta-boxes.php:399
 msgid "Provide the Event End Date."
 msgstr ""
 
-#: meta-boxes.php:421 settings.php:35
+#: meta-boxes.php:405 settings.php:35
 msgid "Offer Price"
 msgstr ""
 
-#: meta-boxes.php:422
+#: meta-boxes.php:406
 msgid "Enter the ticket Price."
 msgstr ""
 
-#: meta-boxes.php:435
+#: meta-boxes.php:419
 msgid "Url "
 msgstr ""
 
-#: meta-boxes.php:436
+#: meta-boxes.php:420
 msgid "Url of buy ticket page"
 msgstr ""
 
-#: meta-boxes.php:443
+#: meta-boxes.php:427
 msgid "Rich Snippets - Music"
 msgstr ""
 
-#: meta-boxes.php:451
+#: meta-boxes.php:435
 msgid "Rich Snippets - Organization"
 msgstr ""
 
-#: meta-boxes.php:458
+#: meta-boxes.php:442
 msgid "Organization Name "
 msgstr ""
 
-#: meta-boxes.php:459
+#: meta-boxes.php:443
 msgid "Enter the Company or Organization Name."
 msgstr ""
 
-#: meta-boxes.php:465
+#: meta-boxes.php:449
 msgid "Website URL "
 msgstr ""
 
-#: meta-boxes.php:466
+#: meta-boxes.php:450
 msgid "Enter the Organization homepage url."
 msgstr ""
 
-#: meta-boxes.php:472
+#: meta-boxes.php:456
 msgid "Contact No. "
 msgstr ""
 
-#: meta-boxes.php:473
+#: meta-boxes.php:457
 msgid "Enter the Telephone No."
 msgstr ""
 
-#: meta-boxes.php:479
+#: meta-boxes.php:463
 msgid "Address "
 msgstr ""
 
-#: meta-boxes.php:480
+#: meta-boxes.php:464
 msgid "Street Name."
 msgstr ""
 
-#: meta-boxes.php:487
+#: meta-boxes.php:471
 msgid "Locality."
 msgstr ""
 
-#: meta-boxes.php:494
+#: meta-boxes.php:478
 msgid "Region."
 msgstr ""
 
-#: meta-boxes.php:508
+#: meta-boxes.php:492
 msgid "Country Name"
 msgstr ""
 
-#: meta-boxes.php:514
+#: meta-boxes.php:498
 msgid "GEO Location"
 msgstr ""
 
-#: meta-boxes.php:515
+#: meta-boxes.php:499
 msgid ""
 "Latitude. <a "
 "href=\"http://universimmedia.pagesperso-orange.fr/geo/loc.htm\" "
 "target=\"_blank\">Find Here.</a>"
 msgstr ""
 
-#: meta-boxes.php:522
+#: meta-boxes.php:506
 msgid "Longitude."
 msgstr ""
 
-#: meta-boxes.php:529
+#: meta-boxes.php:513
 msgid "Rich Snippets - Person"
 msgstr ""
 
-#: meta-boxes.php:536
+#: meta-boxes.php:520
 msgid "Person&lsquo;s Name"
 msgstr ""
 
-#: meta-boxes.php:537
+#: meta-boxes.php:521
 msgid "Enter the relative person&lsquo;s name."
 msgstr ""
 
-#: meta-boxes.php:543 settings.php:47
+#: meta-boxes.php:527 settings.php:47
 msgid "Nickname"
 msgstr ""
 
-#: meta-boxes.php:544
+#: meta-boxes.php:528
 msgid "Enter the nickname (if any)."
 msgstr ""
 
-#: meta-boxes.php:550
+#: meta-boxes.php:534
 msgid "Photograph"
 msgstr ""
 
-#: meta-boxes.php:551
+#: meta-boxes.php:535
 msgid ""
 "Upload the photo or select from media library. Medium size is recommended "
 "(300px X 300px)"
 msgstr ""
 
-#: meta-boxes.php:557
+#: meta-boxes.php:541
 msgid "Job Title "
 msgstr ""
 
-#: meta-boxes.php:558
+#: meta-boxes.php:542
 msgid "Enter job title."
 msgstr ""
 
-#: meta-boxes.php:564
+#: meta-boxes.php:548
 msgid "Homepage URL"
 msgstr ""
 
-#: meta-boxes.php:565
+#: meta-boxes.php:549
 msgid "Enter homepage URL(if any)."
 msgstr ""
 
-#: meta-boxes.php:571
+#: meta-boxes.php:555
 msgid "Company / Organization"
 msgstr ""
 
-#: meta-boxes.php:572
+#: meta-boxes.php:556
 msgid "Enter Company or Organization name in affiliation."
 msgstr ""
 
-#: meta-boxes.php:578 settings.php:51
+#: meta-boxes.php:562 settings.php:51
 msgid "Address"
 msgstr ""
 
-#: meta-boxes.php:579
+#: meta-boxes.php:563
 msgid "Enter Street"
 msgstr ""
 
-#: meta-boxes.php:586
+#: meta-boxes.php:570
 msgid "Enter Locality"
 msgstr ""
 
-#: meta-boxes.php:608
+#: meta-boxes.php:592
 msgid "Rich Snippets - Products"
 msgstr ""
 
-#: meta-boxes.php:616
+#: meta-boxes.php:600
 msgid "Rate this product or aggregate rating."
 msgstr ""
 
-#: meta-boxes.php:644 settings.php:63
+#: meta-boxes.php:628 settings.php:63
 msgid "Brand Name"
 msgstr ""
 
-#: meta-boxes.php:645
+#: meta-boxes.php:629
 msgid "Enter the products brand name"
 msgstr ""
 
-#: meta-boxes.php:652
+#: meta-boxes.php:636
 msgid "Enter the product name."
 msgstr ""
 
-#: meta-boxes.php:708
+#: meta-boxes.php:692
 msgid "Rich Snippets - Recipes"
 msgstr ""
 
-#: meta-boxes.php:722
+#: meta-boxes.php:706
 msgid "Author Name "
 msgstr ""
 
-#: meta-boxes.php:723
+#: meta-boxes.php:707
 msgid "Enter the Author name."
 msgstr ""
 
-#: meta-boxes.php:729
+#: meta-boxes.php:713
 msgid "Time Required "
 msgstr ""
 
-#: meta-boxes.php:730
+#: meta-boxes.php:714
 msgid "Preperation time  (Format: 1H30M. H - Hours, M - Minutes )"
 msgstr ""
 
-#: meta-boxes.php:737
+#: meta-boxes.php:721
 msgid "Cook Time. (Format: 1H30M. H - Hours, M - Minutes )"
 msgstr ""
 
-#: meta-boxes.php:744
+#: meta-boxes.php:728
 msgid "Total Time  (Format: 1H30M. H - Hours, M - Minutes )"
 msgstr ""
 
-#: meta-boxes.php:750 settings.php:32 settings.php:84 settings.php:115
+#: meta-boxes.php:734 settings.php:32 settings.php:84 settings.php:115
 #: settings.php:129 settings.php:145
 msgid "Description"
 msgstr ""
 
-#: meta-boxes.php:751
+#: meta-boxes.php:735
 msgid "Describe the recipe in short."
 msgstr ""
 
-#: meta-boxes.php:757 meta-boxes.php:758 settings.php:85
+#: meta-boxes.php:741 meta-boxes.php:742 settings.php:85
 msgid "Nutrition"
 msgstr ""
 
-#: meta-boxes.php:764 settings.php:86
+#: meta-boxes.php:748 settings.php:86
 msgid "Ingredients"
 msgstr ""
 
-#: meta-boxes.php:765
+#: meta-boxes.php:749
 msgid "Enter the ingredients used"
 msgstr ""
 
-#: meta-boxes.php:779
+#: meta-boxes.php:763
 msgid "Rich Snippets - Software Application"
 msgstr ""
 
-#: meta-boxes.php:786
+#: meta-boxes.php:770
 msgid "Software Rating"
 msgstr ""
 
-#: meta-boxes.php:787
+#: meta-boxes.php:771
 msgid "Rate this software."
 msgstr ""
 
-#: meta-boxes.php:815 settings.php:66 settings.php:100
+#: meta-boxes.php:799 settings.php:66 settings.php:100
 msgid "Price"
 msgstr ""
 
-#: meta-boxes.php:816
+#: meta-boxes.php:800
 msgid "Enter the Price of Software"
 msgstr ""
 
-#: meta-boxes.php:822
+#: meta-boxes.php:806
 msgid "Currency"
 msgstr ""
 
-#: meta-boxes.php:829
+#: meta-boxes.php:813
 msgid "Software Name "
 msgstr ""
 
-#: meta-boxes.php:830
+#: meta-boxes.php:814
 msgid "Enter the Software Name."
 msgstr ""
 
-#: meta-boxes.php:836 settings.php:102
+#: meta-boxes.php:820 settings.php:102
 msgid "Operating System"
 msgstr ""
 
-#: meta-boxes.php:837
+#: meta-boxes.php:821
 msgid "Enter the software Operating System."
 msgstr ""
 
-#: meta-boxes.php:843
+#: meta-boxes.php:827
 msgid "Application Category"
 msgstr ""
 
-#: meta-boxes.php:844
+#: meta-boxes.php:828
 msgid "Like Game, Multimedia"
 msgstr ""
 
-#: meta-boxes.php:850
+#: meta-boxes.php:834
 msgid "Software Image"
 msgstr ""
 
-#: meta-boxes.php:851
+#: meta-boxes.php:835
 msgid ""
 "Upload or select image of software. Medium size is recommended (300px X "
 "300px)"
 msgstr ""
 
-#: meta-boxes.php:857 settings.php:103
+#: meta-boxes.php:841 settings.php:103
 msgid "Landing Page"
 msgstr ""
 
-#: meta-boxes.php:858
+#: meta-boxes.php:842
 msgid "Enter the landing page url for software"
 msgstr ""
 
-#: meta-boxes.php:864
+#: meta-boxes.php:848
 msgid "Rich Snippets - Videos"
 msgstr ""
 
-#: meta-boxes.php:893
+#: meta-boxes.php:877
 msgid ""
 "Upload Video or enter the video file url<br>Example: <br> "
 "http://www.example.com/video123.flv<br>A URL pointing to the actual video "
@@ -1530,11 +1534,11 @@ msgid ""
 ".avi, .flv, or other video file format"
 msgstr ""
 
-#: meta-boxes.php:900
+#: meta-boxes.php:884
 msgid "Embed Video"
 msgstr ""
 
-#: meta-boxes.php:901
+#: meta-boxes.php:885
 msgid ""
 "A URL pointing to a player for the specific video. Usually this is the "
 "information in the src element of an &lt;embed&gt;tag. <br>Example: "
@@ -1544,119 +1548,119 @@ msgid ""
 "both.</h3></div>"
 msgstr ""
 
-#: meta-boxes.php:908
+#: meta-boxes.php:892
 msgid "Video Duration"
 msgstr ""
 
-#: meta-boxes.php:909
+#: meta-boxes.php:893
 msgid "Enter the duration for this video"
 msgstr ""
 
-#: meta-boxes.php:923
+#: meta-boxes.php:907
 msgid "Rich Snippets - Article"
 msgstr ""
 
-#: meta-boxes.php:930
+#: meta-boxes.php:914
 msgid "Article Image"
 msgstr ""
 
-#: meta-boxes.php:931 meta-boxes.php:966 meta-boxes.php:982
+#: meta-boxes.php:915 meta-boxes.php:950 meta-boxes.php:966
 msgid ""
 "Upload or select image from gallery. Medium size is recommended (300px X "
 "300px)"
 msgstr ""
 
-#: meta-boxes.php:937 settings.php:127
+#: meta-boxes.php:921 settings.php:127
 msgid "Article Name"
 msgstr ""
 
-#: meta-boxes.php:938
+#: meta-boxes.php:922
 msgid "Enter the name for this article"
 msgstr ""
 
-#: meta-boxes.php:944 meta-boxes.php:1002
+#: meta-boxes.php:928 meta-boxes.php:986
 msgid "Short Description"
 msgstr ""
 
-#: meta-boxes.php:945
+#: meta-boxes.php:929
 msgid "Enter the brief description about this article (About 30 Words)"
 msgstr ""
 
-#: meta-boxes.php:951 settings.php:128
+#: meta-boxes.php:935 settings.php:128
 msgid "Author"
 msgstr ""
 
-#: meta-boxes.php:952
+#: meta-boxes.php:936
 msgid "Enter the author name for this article"
 msgstr ""
 
-#: meta-boxes.php:958
+#: meta-boxes.php:942
 msgid "Publisher - Orgnization"
 msgstr ""
 
-#: meta-boxes.php:959
+#: meta-boxes.php:943
 msgid "Enter the publisher name for this article"
 msgstr ""
 
-#: meta-boxes.php:965 settings.php:132
+#: meta-boxes.php:949 settings.php:132
 msgid "Publisher Logo"
 msgstr ""
 
-#: meta-boxes.php:974
+#: meta-boxes.php:958
 msgid "Rich Snippets - Service"
 msgstr ""
 
-#: meta-boxes.php:981 settings.php:130
+#: meta-boxes.php:965 settings.php:130
 msgid "Image"
 msgstr ""
 
-#: meta-boxes.php:988 settings.php:143
+#: meta-boxes.php:972 settings.php:143
 msgid "Service Type"
 msgstr ""
 
-#: meta-boxes.php:989
+#: meta-boxes.php:973
 msgid "Enter the service type"
 msgstr ""
 
-#: meta-boxes.php:995
+#: meta-boxes.php:979
 msgid "Service Served Area"
 msgstr ""
 
-#: meta-boxes.php:996
+#: meta-boxes.php:980
 msgid "Enter the area where service is available"
 msgstr ""
 
-#: meta-boxes.php:1003
+#: meta-boxes.php:987
 msgid "Enter the description about service (About 30 Words)"
 msgstr ""
 
-#: meta-boxes.php:1009 settings.php:149
+#: meta-boxes.php:993 settings.php:149
 msgid "Provider Name"
 msgstr ""
 
-#: meta-boxes.php:1010
+#: meta-boxes.php:994
 msgid "Enter the service provider name"
 msgstr ""
 
-#: meta-boxes.php:1016 settings.php:31 settings.php:150
+#: meta-boxes.php:1000 settings.php:31 settings.php:150
 msgid "Location"
 msgstr ""
 
-#: meta-boxes.php:1044
+#: meta-boxes.php:1028
 msgid "Provider Location Image"
 msgstr ""
 
-#: meta-boxes.php:1045
+#: meta-boxes.php:1029
 msgid ""
 "Upload the provider location image or select from library. Medium size is "
 "recommended (300px X 300px)"
 msgstr ""
 
-#: meta-boxes.php:1051
+#: meta-boxes.php:1035
 msgid "Telephone"
 msgstr ""
 
-#: meta-boxes.php:1052
+#: meta-boxes.php:1036
 msgid "Telephone number"
 msgstr ""
 
