@@ -129,6 +129,7 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 - Fix: The "Enable schema on WooCommerce products" setting now works as expected — the rich snippet meta box and its scripts load together on product edit screens when the setting is enabled.
 - Fix: Schema fields on WooCommerce products no longer appear all at once; each section now shows only when its snippet type is selected.
 - Fix: Resolved an issue where the schema type toggle script could hide the entire product edit screen.
+- Fix: Saving a post no longer copies its schema fields onto, or removes them from, other posts that a translation, duplicator or similar plugin saves at the same time.
 
 ### 1.7.9 ###
 - Improvement: Compatibility with WordPress 7.1.
