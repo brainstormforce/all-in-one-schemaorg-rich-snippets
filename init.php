@@ -461,8 +461,15 @@ class Bsf_Meta_Box {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return $post_id;
 		}
+		// Only save onto the post whose edit form was submitted. Other plugins can create or update
+		// further posts during the same request (translation sync, duplicators, product variations),
+		// and save_post fires for those posts while this form's data is still in $_POST.
+		if ( ! isset( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== absint( $post_id ) ) {
+			return $post_id;
+		}
 		// check permissions.
-		if ( 'page' === sanitize_text_field( wp_unslash( $_POST['post_type'] ) ) ) {
+		$submitted_post_type = isset( $_POST['post_type'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type'] ) ) : '';
+		if ( 'page' === $submitted_post_type ) {
 			if ( ! current_user_can( 'edit_page', $post_id ) ) {
 				return $post_id;
 			}
