@@ -114,6 +114,7 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 			// Call the function to print the stylesheets and javascripts in only this plugins admin area.
 			add_action( 'admin_print_styles-' . $page, 'bsf_admin_styles' );
 			add_action( 'admin_print_scripts-' . $page, array( $this, 'iris_enqueue_scripts' ) );
+			add_action( 'admin_print_scripts-' . $page, 'add_the_script' );
 		}
 		/**
 		 * Add settings link on plugin page.
