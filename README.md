@@ -125,12 +125,13 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 
 ## Changelog ##
 ### 1.7.10 ###
-- Security: Improved how the post rating feature identifies visitors. Forwarding headers are now read only from trusted proxies (private networks and Cloudflare), so a header sent by the visitor is no longer used to identify them. Sites behind another CDN can add its IP ranges with the `bsf_rating_trusted_proxies` filter (see the FAQ); until then, visitors behind that CDN share one rating. Sites with a pass-through TCP load balancer or Docker port publishing should remove that private range with the same filter (see the FAQ). IPv6 visitors are now identified by their /64 network.
-- Fix: Resolved a PHP warning ("Attempt to read property ID on null") logged when the content filter runs outside a post, such as in widgets, REST responses, or WP-CLI.
-- Fix: Resolved an issue where the schema type toggle script could hide the entire product edit screen.
-- Fix: The "Enable schema on WooCommerce products" setting now works as expected — the rich snippet meta box and its scripts load together on product edit screens when the setting is enabled.
-- Fix: Schema fields on WooCommerce products no longer appear all at once; each section now shows only when its snippet type is selected.
-- Fix: Saving a post no longer copies its schema fields onto, or removes them from, other posts that a translation, duplicator or similar plugin saves at the same time.
+- Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
+- Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
+- Fix: Saving a post no longer changes the schema data of other posts saved at the same time by translation or duplicator plugins.
+- Fix: Star ratings now remember the visitor's previous rating and show a clear message when the page has expired.
+- Fix: The "Enable schema on WooCommerce products" setting now works as expected, and the meta box no longer hides the product edit screen.
+- Fix: The Product "Author Rating" label now uses its own setting.
+- Fix: Video upload dates are now output in the correct ISO 8601 format.
 
 ### 1.7.9 ###
 - Improvement: Compatibility with WordPress 7.1.
