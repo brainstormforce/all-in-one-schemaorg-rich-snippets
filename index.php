@@ -314,13 +314,29 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 		}
 		/**
 		 * Aiosrs_admin_redirect.
+		 *
+		 * Sends the user to the plugin dashboard once, on the first normal admin
+		 * page load after activation.
 		 */
 		public function aiosrs_admin_redirect() {
-			$main_url = esc_url( admin_url() );
-			if ( get_option( 'aisrs_do_activation_redirect', false ) ) {
-				delete_option( 'aisrs_do_activation_redirect' );
-				wp_safe_redirect( $main_url . '/admin.php?page=rich_snippet_dashboard#tab-5' );
+			if ( ! get_option( 'aisrs_do_activation_redirect', false ) ) {
+				return;
 			}
+
+			// AJAX, heartbeat and cron requests also run admin_init: keep the flag for the next page load.
+			if ( wp_doing_ajax() || wp_doing_cron() || is_network_admin() || ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			delete_option( 'aisrs_do_activation_redirect' );
+
+			// Do not take over a bulk activation of several plugins.
+			if ( isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks for the core bulk-activation flag.
+				return;
+			}
+
+			wp_safe_redirect( admin_url( 'admin.php?page=rich_snippet_dashboard#tab-5' ) );
+			exit;
 		}
 		/**
 		 * Submit_request.
