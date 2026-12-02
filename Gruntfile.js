@@ -70,8 +70,11 @@ module.exports = function (grunt) {
 							"!docs/**",
 							"!CLAUDE.md",
 							"!.claude/**",
+							"!*.zip",
 						],
-						dest: "/",
+						// Files must sit inside a folder named after the plugin slug, or WordPress
+						// installs the upload as a new plugin instead of updating the existing one.
+						dest: "<%= pkg.name %>/",
 					},
 				],
 			},
