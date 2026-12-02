@@ -40,11 +40,8 @@ add_action( 'admin_print_scripts', 'add_the_script' );
  */
 function rich_snippet_dashboard() {
 	$plugins_url = plugins_url();
-	if ( ! get_option( 'bsf_woocom_init_setting' ) ) {
-		$args_woocom = true;
-	} else {
-		$args_woocom = get_option( 'bsf_woocom_setting' );
-	}
+	// Use the same helper as the meta box gating so the checkbox always reflects the real state.
+	$args_woocom = bsf_is_woocommerce_schema_enabled();
 
 	$args_review  = get_option( 'bsf_review' );
 	$args_event   = get_option( 'bsf_event' );
