@@ -615,7 +615,7 @@ function display_rich_snippet( $content ) {
 		}
 		$product .= '<div class="aio-info">';
 		if ( '' != trim( $product_rating ) ) {
-			if ( '' != $args_product['product_brand'] ) {
+			if ( '' !== $args_product['product_rating'] ) {
 				$product .= '<div class="snippet-label-img">' . esc_html( $args_product['product_rating'] ) . '</div>';
 			}
 			$product            .= '<div class="snippet-data-img"><span class="star-img">';
@@ -844,8 +844,10 @@ function display_rich_snippet( $content ) {
 
 		}
 		if ( '' !== trim( $software_desc ) ) {
-			if ( '' !== $args_soft['software_desc'] ) {
-				$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_soft['software_desc'] ) ) . '</div>';
+			// The bsf_software option has no description label by default, so read it defensively.
+			$software_desc_label = isset( $args_soft['software_desc'] ) ? (string) $args_soft['software_desc'] : '';
+			if ( '' !== $software_desc_label ) {
+				$software .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $software_desc_label ) ) . '</div>';
 			}
 			$software .= ' <div class="snippet-data-img"> <span itemprop="description">' . esc_attr( htmlspecialchars_decode( $software_desc ) ) . '</span></div><div class="snippet-clear"></div>';
 		}
@@ -863,11 +865,12 @@ function display_rich_snippet( $content ) {
 		global $post;
 
 		if ( ! isset( $post->ID ) ) {
-			return;
+			return $content;
 		}
 
-		$args_video = get_option( 'bsf_video' );
-		$video      = '';
+		$args_video  = get_option( 'bsf_video' );
+		$video       = '';
+		$upload_date = '';
 
 		// Generate the schema structure.
 		$video_title    = get_post_meta( $post->ID, '_bsf_video_title', true );
@@ -887,8 +890,8 @@ function display_rich_snippet( $content ) {
 			if ( ! empty( $video_date ) && isset( $timezone ) ) {
 				try {
 					// Create a DateTime object from the $video_date string.
-					$datetime   = new DateTime( $video_date, new DateTimeZone( $timezone ) ); // Set the timezone to the server's timezone.
-					$uploadDate = $datetime->format( 'd-m-Y\TH:i:sP' ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+					$datetime    = new DateTime( $video_date, new DateTimeZone( $timezone ) ); // Set the timezone to the server's timezone.
+					$upload_date = $datetime->format( 'c' ); // ISO 8601, e.g. 2026-03-15T00:00:00+00:00.
 				} catch ( Exception $e ) {
 					// Log the error instead of displaying it to frontend visitors.
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -918,8 +921,16 @@ function display_rich_snippet( $content ) {
 			'thumbnailUrl' => $video_thumb,
 			'contentUrl'   => $video_url,
 			'embedUrl'     => $video_emb_url,
-			'uploadDate'   => $uploadDate, // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+			'uploadDate'   => $upload_date,
 			'duration'     => $iso_duration,
+		);
+
+		// Drop empty properties so the JSON-LD never contains "" or null values.
+		$schema = array_filter(
+			$schema,
+			static function ( $value ) {
+				return null !== $value && '' !== $value;
+			}
 		);
 
 		// Output the schema as JSON-LD only once.
@@ -969,7 +980,7 @@ function display_rich_snippet( $content ) {
 			$video .= '<meta itemprop="duration" content="' . esc_attr( $iso_duration ) . '">';
 		}
 		if ( '' !== trim( $video_date ) ) {
-			$video .= '<meta itemprop="uploadDate" content="' . esc_attr( $uploadDate ) . '">'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+			$video .= '<meta itemprop="uploadDate" content="' . esc_attr( $upload_date ) . '">';
 		}
 
 		$video .= '</div></div></div><div class="snippet-clear"></div>';
@@ -1363,8 +1374,8 @@ function bsf_is_rateable_post( $post_id ) {
 function bsf_add_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
-
-		return;
+		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
@@ -1411,8 +1422,8 @@ function bsf_add_rating() {
 function bsf_update_rating() {
 
 	if ( ! isset( $_POST['bsf_rating_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsf_rating_nonce'] ) ), 'bsf_rating' ) ) {
-
-		return;
+		// Send a message the inline script can show, e.g. when a cached page carries an expired nonce.
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'rich-snippets' ) );
 	}
 
 	$postid = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
@@ -1544,9 +1555,11 @@ add_action( 'admin_footer', 'show_nps_notice' );
 /**
  * Bsf_display_rating.
  *
- * @param string $n N.
+ * @param int|string $n Previous rating of the visitor (1-5).
  */
 function bsf_display_rating( $n ) {
+		// Stored ratings may come back as strings; compare as integers so the previous star is pre-selected.
+		$n = (int) $n;
 
 		global $post;
 		$rating         = '<span class="ratings"><div class="star-blocks">';
