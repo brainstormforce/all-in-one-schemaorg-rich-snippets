@@ -25,13 +25,16 @@ function bsf_admin_styles() {
 /**
  * Enqueues the scripts in admin dashboard.
  *
+ * Hooked to the dashboard page's admin_print_scripts- action in
+ * RichSnippets::register_custom_menu_page(), so admin.css and postbox only
+ * load on this plugin's own screen.
+ *
  * @return void
  */
 function add_the_script() {
 	wp_enqueue_script( 'postbox' );
 	wp_enqueue_style( 'admin_style' );
 }
-add_action( 'admin_print_scripts', 'add_the_script' );
 /**
  * The Main Admin Dashboard for Rich Snippets Plugin.
  *
