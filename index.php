@@ -5,7 +5,7 @@
  * Author: Brainstorm Force
  * Author URI: https://www.brainstormforce.com
  * Description: Welcome to the Schema - All In One Schema Rich Snippets! You can now easily add schema markup on various * pages and posts of your website. Implement schema types such as Review, Events, Recipes, Article, Products, Services * *etc.
- * Version: 1.7.9
+ * Version: 1.7.10
  * Text Domain: rich-snippets
  * License: GPL2
  *
@@ -28,6 +28,47 @@ Copyright 2013 Schema - All In One Schema Rich Snippets (email : info@bsf.io)
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+if ( ! function_exists( 'bsf_is_woocommerce_schema_enabled' ) ) {
+	/**
+	 * Check whether schema markup is enabled for WooCommerce post types.
+	 *
+	 * WooCommerce post types stay excluded until the "Enable schema on
+	 * WooCommerce products" option is explicitly turned on from the
+	 * plugin settings.
+	 *
+	 * @since x.x.x
+	 *
+	 * @return bool True when schema is enabled on WooCommerce post types.
+	 */
+	function bsf_is_woocommerce_schema_enabled() {
+		if ( ! get_option( 'bsf_woocom_init_setting' ) ) {
+			return false;
+		}
+
+		return (bool) get_option( 'bsf_woocom_setting' );
+	}
+}
+
+if ( ! function_exists( 'bsf_get_excluded_post_types' ) ) {
+	/**
+	 * Get the post types excluded from the rich snippet meta box and its assets.
+	 *
+	 * @since x.x.x
+	 *
+	 * @return array Post type slugs to exclude.
+	 */
+	function bsf_get_excluded_post_types() {
+		$exclusions = array();
+
+		if ( ! bsf_is_woocommerce_schema_enabled() ) {
+			$exclusions = array( 'product', 'product_variation', 'shop_order', 'shop_order_refund', 'shop_coupon', 'shop_webhook' );
+		}
+
+		return apply_filters( 'bsf_exclude_custom_post_type', $exclusions );
+	}
+}
+
 if ( ! class_exists( 'RichSnippets' ) ) {
 	/**
 	 * RichSnippets
@@ -81,7 +122,7 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 			define( 'AIOSRS_PRO_BASE', plugin_basename( AIOSRS_PRO_FILE ) );
 			define( 'AIOSRS_PRO_DIR', plugin_dir_path( AIOSRS_PRO_FILE ) );
 			define( 'AIOSRS_PRO_URI', plugins_url( '/', AIOSRS_PRO_FILE ) );
-			define( 'AIOSRS_PRO_VER', '1.7.9' );
+			define( 'AIOSRS_PRO_VER', '1.7.10' );
 		}
 
 		/**
@@ -139,16 +180,8 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 			}
 			$current_admin_screen = get_current_screen();
 
-			// Default exclusions for WooCommerce and other problematic post types.
-			$default_exclusions       = array( 'product', 'shop_order', 'shop_coupon', 'product_variation' );
-			$exclude_custom_post_type = apply_filters( 'bsf_exclude_custom_post_type', $default_exclusions );
-
-			if ( in_array( $current_admin_screen->post_type, $exclude_custom_post_type ) ) {
-				return;
-			}
-
-			// Additional check for WooCommerce products to prevent conflicts.
-			if ( 'product' === $current_admin_screen->post_type ) {
+			// Match the meta box exclusions so assets load exactly where the meta box renders.
+			if ( in_array( $current_admin_screen->post_type, bsf_get_excluded_post_types(), true ) ) {
 				return;
 			}
 			wp_enqueue_script( 'jquery' );
@@ -176,16 +209,8 @@ if ( ! class_exists( 'RichSnippets' ) ) {
 			}
 			$current_admin_screen = get_current_screen();
 
-			// Default exclusions for WooCommerce and other problematic post types.
-			$default_exclusions       = array( 'product', 'shop_order', 'shop_coupon', 'product_variation' );
-			$exclude_custom_post_type = apply_filters( 'bsf_exclude_custom_post_type', $default_exclusions );
-
-			if ( in_array( $current_admin_screen->post_type, $exclude_custom_post_type ) ) {
-				return;
-			}
-
-			// Additional check for WooCommerce products to prevent conflicts.
-			if ( 'product' === $current_admin_screen->post_type ) {
+			// Match the meta box exclusions so assets load exactly where the meta box renders.
+			if ( in_array( $current_admin_screen->post_type, bsf_get_excluded_post_types(), true ) ) {
 				return;
 			}
 			wp_enqueue_script( 'jquery' );
@@ -486,7 +511,7 @@ $bsf_analytics->set_entity(
 					'id'                => 'deactivation-survey-all-in-one-schemaorg-rich-snippets', // 'deactivation-survey-<your-plugin-slug>'
 					'popup_logo'        => esc_url( plugins_url( 'admin/images/icon_32.png', __FILE__ ) ),
 					'plugin_slug'       => 'all-in-one-schemaorg-rich-snippets',
-					'plugin_version'    => '1.7.9',
+					'plugin_version'    => '1.7.10',
 					'popup_title'       => 'Quick Feedback',
 					'support_url'       => 'https://wpschema.com/contact/',
 					'popup_description' => 'If you have a moment, please share why you are deactivating All In One Schema Rich Snippets:',

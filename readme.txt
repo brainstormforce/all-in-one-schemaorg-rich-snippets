@@ -4,7 +4,7 @@ Donate link: https://www.paypal.me/BrainstormForce
 Tags: schema markup, rich snippets, wordpress seo, structured data, google search
 Requires at least: 3.7
 Tested up to: 7.1
-Stable tag: 1.7.9
+Stable tag: 1.7.10
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,12 @@ This plugin currently supports almost all of the content types that are released
 = Do I need coding knowledge to use this plugin?= 
 No, the plugin provides an easy-to-use interface where you can add schema markup without any coding.
 
+= Visitors behind my CDN all share one star rating. How do I fix it? =
+Each visitor can rate an item once, identified by their IP address. Sites served directly, through the host's own proxy or load balancer, or through Cloudflare need no setup. If your site is behind another CDN or proxy (for example CloudFront, Fastly, Sucuri or Akamai) and your host does not pass the visitor's real IP to WordPress, add that provider's published IP ranges with the `bsf_rating_trusted_proxies` filter, for example: `add_filter( 'bsf_rating_trusted_proxies', function ( $proxies ) { $proxies[] = '203.0.113.0/24'; return $proxies; } );`
+
+= My site uses a TCP load balancer or Docker port publishing. Do I need to change anything? =
+Probably. Forwarding headers from private network addresses are trusted on the assumption that the proxy at that address adds the visitor's IP to `X-Forwarded-For`, as nginx, Apache and most host load balancers do. A TCP or TLS-passthrough load balancer, Docker's userland proxy (172.17.0.1) or a Tailscale peer (100.64.0.0/10) passes the visitor's own header through unchanged, so remove that range with the `bsf_rating_trusted_proxies` filter, for example: `add_filter( 'bsf_rating_trusted_proxies', function ( $proxies ) { return array_values( array_diff( $proxies, array( '172.16.0.0/12' ) ) ); } );`
+
 == Screenshots ==
 1. Meta box in post-new under the editor screen.
 2. Select content type from dropdown
@@ -118,6 +124,15 @@ No, the plugin provides an easy-to-use interface where you can add schema markup
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+### 1.7.10 ###
+- Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
+- Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
+- Fix: Saving a post no longer changes the schema data of other posts saved at the same time by translation or duplicator plugins.
+- Fix: Star ratings now remember the visitor's previous rating and show a clear message when the page has expired.
+- Fix: The "Enable schema on WooCommerce products" setting now works as expected, and the meta box no longer hides the product edit screen.
+- Fix: The Product "Author Rating" label now uses its own setting.
+- Fix: Video upload dates are now output in the correct ISO 8601 format.
+
 ### 1.7.9 ###
 - Improvement: Compatibility with WordPress 7.1.
 - Fix: Saving a settings form without changes now shows a clear "No changes to save" notice instead of a false error.
