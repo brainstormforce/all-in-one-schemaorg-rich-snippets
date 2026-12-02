@@ -124,8 +124,13 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 ## Changelog ##
-### x.x.x ###
+### 1.7.10 ###
 - Security: Improved how the post rating feature identifies visitors. Forwarding headers are now read only from trusted proxies (private networks and Cloudflare), so a header sent by the visitor is no longer used to identify them. Sites behind another CDN can add its IP ranges with the `bsf_rating_trusted_proxies` filter (see the FAQ); until then, visitors behind that CDN share one rating. Sites with a pass-through TCP load balancer or Docker port publishing should remove that private range with the same filter (see the FAQ). IPv6 visitors are now identified by their /64 network.
+- Fix: Resolved a PHP warning ("Attempt to read property ID on null") logged when the content filter runs outside a post, such as in widgets, REST responses, or WP-CLI.
+- Fix: Resolved an issue where the schema type toggle script could hide the entire product edit screen.
+- Fix: The "Enable schema on WooCommerce products" setting now works as expected — the rich snippet meta box and its scripts load together on product edit screens when the setting is enabled.
+- Fix: Schema fields on WooCommerce products no longer appear all at once; each section now shows only when its snippet type is selected.
+- Fix: Saving a post no longer copies its schema fields onto, or removes them from, other posts that a translation, duplicator or similar plugin saves at the same time.
 
 ### 1.7.9 ###
 - Improvement: Compatibility with WordPress 7.1.
