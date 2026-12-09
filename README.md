@@ -124,6 +124,9 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 ## Changelog ##
+### 1.7.11 ###
+- Security: Password-protected posts now only accept ratings from visitors who have entered the password.
+
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
 - Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
