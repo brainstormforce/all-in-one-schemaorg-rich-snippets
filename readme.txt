@@ -124,6 +124,9 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+### 1.7.11 ###
+- Fix: The "Use as" insert button now appears when choosing a file for a schema image field from the media library.
+
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
 - Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
