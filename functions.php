@@ -1697,12 +1697,19 @@ function add_ajax_library() {
  * and accepting `private` here would let an unauthenticated caller write rating
  * meta to restricted content they cannot read.
  *
+ * A password-protected post only accepts ratings from a visitor who has
+ * entered its password, since the form is not shown to anyone else.
+ *
  * @since x.x.x
  * @param int $post_id Post ID.
  * @return bool True if the post accepts ratings, false otherwise.
  */
 function bsf_is_rateable_post( $post_id ) {
 	if ( $post_id <= 0 || 'publish' !== get_post_status( $post_id ) ) {
+		return false;
+	}
+
+	if ( post_password_required( $post_id ) ) {
 		return false;
 	}
 
