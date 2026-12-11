@@ -486,6 +486,13 @@ class Bsf_Meta_Box {
 			if ( in_array( $field['type'], array( 'taxonomy_select', 'taxonomy_radio', 'taxonomy_multicheck' ), true ) ) {
 				$new = wp_set_object_terms( $post_id, $new, $field['taxonomy'] );
 			}
+			// Choice fields may only store one of their own option values.
+			if ( null !== $new && in_array( $field['type'], array( 'select', 'radio', 'radio_inline' ), true ) && isset( $field['options'] ) && is_array( $field['options'] ) ) {
+				$allowed_values = array_map( 'strval', wp_list_pluck( $field['options'], 'value' ) );
+				if ( ! in_array( $new, $allowed_values, true ) ) {
+					continue;
+				}
+			}
 			if ( ( 'textarea' === $field['type'] ) || ( 'textarea_small' === $field['type'] ) ) {
 				$new = htmlspecialchars( $new ); //phpcs:ignore:PHPCompatibility.ParameterValues.NewHTMLEntitiesEncodingDefault.NotSet
 			}

@@ -61,6 +61,23 @@ function bsf_initialize_bsf_meta_boxes() {
 	}
 }
 /**
+ * Turn a stored star rating into a whole number of stars between 0 and 5.
+ *
+ * Rating meta is a string, so a value outside 1-5 or a non-numeric value must
+ * never reach ceil() or bound the star loop directly.
+ *
+ * @since x.x.x
+ * @param mixed $rating Stored rating value.
+ * @return int Number of filled stars, 0-5.
+ */
+function bsf_clamp_star_rating( $rating ) {
+	if ( ! is_numeric( $rating ) ) {
+		return 0;
+	}
+
+	return (int) ceil( min( 5, max( 0, (float) $rating ) ) );
+}
+/**
  * Function to display the rich snippet output below the content.
  *
  * @param string $content Content.
@@ -152,7 +169,7 @@ function display_rich_snippet( $content ) {
 				$review .= "<div class='snippet-label'>" . esc_attr( stripslashes( $args_review['item_rating'] ) ) . '</div>';
 			}
 			$review     .= "<div class='snippet-data'> <span itemprop='reviewRating' itemscope itemtype='https://schema.org/Rating'><span class='rating-value' itemprop='ratingValue'>" . esc_attr( $rating ) . "</span></span><span class='star-img'>";
-			$ceil_rating = ceil( $rating );
+			$ceil_rating = bsf_clamp_star_rating( $rating );
 			for ( $i = 1; $i <= $ceil_rating; $i++ ) {
 				$review .= '<img src="' . plugin_dir_url( __FILE__ ) . 'images/1star.png" alt="" role="img" aria-hidden="true">';
 			}
@@ -619,7 +636,7 @@ function display_rich_snippet( $content ) {
 				$product .= '<div class="snippet-label-img">' . esc_html( $args_product['product_rating'] ) . '</div>';
 			}
 			$product            .= '<div class="snippet-data-img"><span class="star-img">';
-			$ceil_product_rating = ceil( $product_rating );
+			$ceil_product_rating = bsf_clamp_star_rating( $product_rating );
 			for ( $i = 1; $i <= $ceil_product_rating; $i++ ) {
 				$product .= '<img src="' . plugin_dir_url( __FILE__ ) . 'images/1star.png" alt="" role="img" aria-hidden="true">';
 			}
@@ -801,7 +818,7 @@ function display_rich_snippet( $content ) {
 		if ( '' !== trim( $software_rating ) ) {
 			$software            .= '<div class="snippet-label-img">' . esc_attr( stripslashes( $args_soft['software_rating'] ) ) . '</div>';
 			$software            .= '<div class="snippet-data-img"><span class="star-img">';
-			$ceil_software_rating = ceil( $software_rating );
+			$ceil_software_rating = bsf_clamp_star_rating( $software_rating );
 			for ( $i = 1; $i <= $ceil_software_rating; $i++ ) {
 				$software .= '<img src="' . plugin_dir_url( __FILE__ ) . 'images/1star.png" alt="" role="img" aria-hidden="true">';
 			}
