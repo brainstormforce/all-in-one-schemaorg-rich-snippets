@@ -1861,7 +1861,7 @@ function display_rating() {
 
 		global $post;
 		$rating  = '<span class="ratings"><div class="star-blocks" role="group" aria-label="' . esc_attr__( 'Rate this item', 'rich-snippets' ) . '">';
-		$rating .= '<form name="rating" method="post" action="' . get_permalink() . '" id="bsf-rating" onsubmit="return false;">';
+		$rating .= '<form name="rating" method="post" action="' . esc_url( get_permalink() ) . '" id="bsf-rating" onsubmit="return false;">';
 		$rating .= '<fieldset><legend class="bsf-sr-only">' . esc_html__( 'Rating', 'rich-snippets' ) . '</legend>';
 		$rating .= wp_nonce_field( 'bsf_rating', 'bsf_rating_nonce', true, false );
 		$rating .= '<input type="radio" name="star-review" class="star star-1" value="1" id="bsf-star-1" aria-label="' . esc_attr__( '1 star', 'rich-snippets' ) . '"/><label for="bsf-star-1" class="bsf-sr-only">' . esc_html__( '1 star', 'rich-snippets' ) . '</label>';
@@ -1938,7 +1938,7 @@ function bsf_display_rating( $n ) {
 
 		global $post;
 		$rating         = '<span class="ratings"><div class="star-blocks">';
-		$rating        .= '<form name="rating" method="post" action="' . get_permalink() . '" id="bsf-rating" onsubmit="return false;">';
+		$rating        .= '<form name="rating" method="post" action="' . esc_url( get_permalink() ) . '" id="bsf-rating" onsubmit="return false;">';
 		$rating        .= wp_nonce_field( 'bsf_rating', 'bsf_rating_nonce', true, false );
 		$rating        .= '<input type="radio" name="star-review" class="star star-1" value="1" ';
 	1 === $n ? $rating .= ' checked="checked"/>' : $rating .= '/>';

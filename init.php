@@ -406,7 +406,7 @@ class Bsf_Meta_Box {
 						$check_image = preg_match( '/(^.*\.jpg|jpeg|png|gif|ico*)/i', $meta );
 						if ( $check_image ) {
 							echo '<div class="img_status">';
-							echo '<img src="', esc_attr( $meta ), '" alt="', esc_attr( $field['name'] ), '" />';
+							echo '<img src="', esc_url( $meta ), '" alt="', esc_attr( $field['name'] ), '" />';
 							echo '<a href="#" class="bsf_remove_file_button ', esc_attr( $field['class'] ),'" rel="', esc_attr( $field['id'] ), '">Remove Image</a>';
 							echo '</div>';
 						} else {
@@ -417,7 +417,7 @@ class Bsf_Meta_Box {
 							for ( $i = 0; $i < $parts_count; ++$i ) {
 								$title = $parts[ $i ];
 							}
-							echo 'File: <strong>', esc_attr( $title ), '</strong>&nbsp;&nbsp;&nbsp; (<a href="', esc_attr( $meta ), '" target="_blank" rel="external">Download</a> / <a href="#" class="bsf_remove_file_button" rel="', esc_attr( $field['id'] ), '">Remove</a>)';
+							echo 'File: <strong>', esc_attr( $title ), '</strong>&nbsp;&nbsp;&nbsp; (<a href="', esc_url( $meta ), '" target="_blank" rel="external noopener noreferrer">Download</a> / <a href="#" class="bsf_remove_file_button" rel="', esc_attr( $field['id'] ), '">Remove</a>)';
 						}
 					}
 					echo '</div>';
@@ -505,6 +505,10 @@ class Bsf_Meta_Box {
 			if ( 'text_datetime_timestamp' === $field['type'] ) {
 				$string = $new['date'] . ' ' . $new['time'];
 				$new    = strtotime( $string );
+			}
+			// File fields hold a URL; drop anything that is not a safe URL scheme.
+			if ( null !== $new && 'file' === $field['type'] ) {
+				$new = esc_url_raw( $new );
 			}
 			$new = apply_filters( 'bsf_validate_' . $field['type'], $new, $post_id, $field );
 			// validate meta value.
