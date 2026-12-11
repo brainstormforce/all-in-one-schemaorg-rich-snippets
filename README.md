@@ -126,6 +126,8 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 ## Changelog ##
 ### 1.7.11 ###
 - Security: Password-protected posts now only accept ratings from visitors who have entered the password.
+- Security: Schema image fields now only accept valid URLs and are escaped as URLs on the post edit screen.
+- Security: Schema meta box choice fields now only save their listed options, and star ratings always display between 0 and 5 stars.
 
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
