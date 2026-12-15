@@ -90,6 +90,11 @@ function display_rich_snippet( $content ) {
 		return $content;
 	}
 
+	// A password-protected post shows its schema details only after the password is entered.
+	if ( post_password_required( $post ) ) {
+		return $content;
+	}
+
 	$args_color = get_option( 'bsf_custom' );
 	$id         = $post->ID;
 	$type       = get_post_meta( $id, '_bsf_post_type', true );
