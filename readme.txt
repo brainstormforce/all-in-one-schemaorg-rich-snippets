@@ -4,7 +4,7 @@ Donate link: https://www.paypal.me/BrainstormForce
 Tags: schema markup, rich snippets, wordpress seo, structured data, google search
 Requires at least: 3.7
 Tested up to: 7.2
-Stable tag: 1.7.10
+Stable tag: 1.7.11
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -124,6 +124,13 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+### 1.7.11 ###
+- Fix: The "Remove" and "Remove Image" buttons on schema image fields now clear the field.
+- Fix: Password-protected posts now show their schema details and rating form only after the password is entered.
+- Improvement: Schema image fields now keep only regular web (http/https) or site image links.
+- Improvement: Schema meta box options now save only their listed choices, and star ratings always display between 0 and 5 stars.
+- Improvement: Updated internal libraries.
+
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
 - Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
