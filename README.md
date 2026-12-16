@@ -125,7 +125,7 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 
 ## Changelog ##
 ### 1.7.11 ###
-- Fix: The "Use as" insert button now appears when choosing a file for a schema image field from the media library.
+- Fix: The "Remove" and "Remove Image" buttons on schema image fields now clear the field.
 - Security: Password-protected posts now hide their schema details and only accept ratings after the visitor enters the password.
 - Security: Schema image fields now only accept valid URLs and are escaped as URLs on the post edit screen.
 - Security: Schema meta box choice fields now only save their listed options, and star ratings always display between 0 and 5 stars.
