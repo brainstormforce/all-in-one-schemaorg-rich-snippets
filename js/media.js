@@ -1,7 +1,18 @@
 jQuery(document).ready(function($){
 	if(pagenow != 'attachment')
 	{
-	if (typeof wp === 'undefined' || typeof wp.media === 'undefined') return; 
+	// Remove / Remove Image: clear the field, its stored attachment ID and the preview.
+	$(document).on('click', '.bsf_remove_file_button', function(e) {
+		e.preventDefault();
+		var field = $(this).attr('rel');
+		if ( ! field ) {
+			return;
+		}
+		$('input.bsf_upload_file.' + field).val('');
+		$('input[name="' + field + '_id"]').val('');
+		$('#' + field + '_status').empty();
+	});
+	if (typeof wp === 'undefined' || typeof wp.media === 'undefined') return;
 	  var _custom_media = true,
 		  _orig_send_attachment = wp.media.editor.send.attachment;
 	  $('.bsf_upload_button').click(function(e) {

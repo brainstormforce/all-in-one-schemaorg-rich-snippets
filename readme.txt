@@ -124,6 +124,12 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+### 1.7.11 ###
+- Fix: The "Remove" and "Remove Image" buttons on schema image fields now clear the field.
+- Fix: Password-protected posts now show their schema details and rating form only after the password is entered.
+- Improvement: Schema image fields now keep only regular web (http/https) or site image links.
+- Improvement: Schema meta box options now save only their listed choices, and star ratings always display between 0 and 5 stars.
+
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
 - Fix: Resolved PHP warnings in widgets, REST responses, WP-CLI and on Software Application posts.
