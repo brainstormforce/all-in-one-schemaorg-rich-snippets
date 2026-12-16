@@ -126,9 +126,9 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 == Changelog ==
 ### 1.7.11 ###
 - Fix: The "Remove" and "Remove Image" buttons on schema image fields now clear the field.
-- Security: Password-protected posts now hide their schema details and only accept ratings after the visitor enters the password.
-- Security: Schema image fields now only accept valid URLs and are escaped as URLs on the post edit screen.
-- Security: Schema meta box choice fields now only save their listed options, and star ratings always display between 0 and 5 stars.
+- Fix: Password-protected posts now show their schema details and rating form only after the password is entered.
+- Improvement: Schema image fields now keep only regular web (http/https) or site image links.
+- Improvement: Schema meta box options now save only their listed choices, and star ratings always display between 0 and 5 stars.
 
 ### 1.7.10 ###
 - Security: The post rating feature now trusts forwarding headers only from trusted proxies (private networks and Cloudflare), so visitors can no longer spoof their identity. Sites behind another CDN should see the FAQ.
