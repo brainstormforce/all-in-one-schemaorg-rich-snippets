@@ -59,16 +59,16 @@
         },
         {
             "name": "brainstormforce/bsf-analytics",
-            "version": "1.1.29",
+            "version": "1.1.31",
             "source": {
                 "type": "git",
                 "url": "git@github.com:brainstormforce/bsf-analytics.git",
-                "reference": "d219f81987f6ab2703ac76b1443a67d3f5be8be2"
+                "reference": "f3b48777a7eb636bd76173c8dda39704bc9edd00"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/brainstormforce/bsf-analytics/zipball/d219f81987f6ab2703ac76b1443a67d3f5be8be2",
-                "reference": "d219f81987f6ab2703ac76b1443a67d3f5be8be2",
+                "url": "https://api.github.com/repos/brainstormforce/bsf-analytics/zipball/f3b48777a7eb636bd76173c8dda39704bc9edd00",
+                "reference": "f3b48777a7eb636bd76173c8dda39704bc9edd00",
                 "shasum": ""
             },
             "require-dev": {
@@ -106,20 +106,20 @@
                 ]
             },
             "description": "Library to gather non sensitive analytics data to enhance bsf products.",
-            "time": "2026-06-29T13:29:46+00:00"
+            "time": "2026-10-15T07:16:38+00:00"
         },
         {
             "name": "brainstormforce/nps-survey",
-            "version": "1.0.24",
+            "version": "1.0.25",
             "source": {
                 "type": "git",
                 "url": "git@github.com:brainstormforce/nps-survey.git",
-                "reference": "2862ec62d90dca787581a4e6f546fcd299aabf45"
+                "reference": "c70ea29690a233faa65006afbe700d0a53edcf2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/brainstormforce/nps-survey/zipball/2862ec62d90dca787581a4e6f546fcd299aabf45",
-                "reference": "2862ec62d90dca787581a4e6f546fcd299aabf45",
+                "url": "https://api.github.com/repos/brainstormforce/nps-survey/zipball/c70ea29690a233faa65006afbe700d0a53edcf2c",
+                "reference": "c70ea29690a233faa65006afbe700d0a53edcf2c",
                 "shasum": ""
             },
             "require-dev": {
@@ -165,7 +165,7 @@
                 "GPL-2.0-or-later"
             ],
             "description": "NPS Survey Plugin",
-            "time": "2026-05-20T07:48:30+00:00"
+            "time": "2026-10-07T06:56:58+00:00"
         },
         {
             "name": "composer/installers",
