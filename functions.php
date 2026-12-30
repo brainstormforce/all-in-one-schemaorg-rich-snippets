@@ -923,15 +923,17 @@ function display_rich_snippet( $content ) {
 			}
 		}
 
-		// Calculate ISO 8601 duration from $video_duration.
+		// Keep the existing hours:minutes:seconds order, with optional minutes and seconds.
 		$iso_duration = '';
-		if ( '' !== trim( $video_duration ) ) {
-			$duration_parts = explode( ':', $video_duration );
-			$hours          = isset( $duration_parts[0] ) ? $duration_parts[0] : 0;
-			$minutes        = isset( $duration_parts[1] ) ? $duration_parts[1] : 0;
-			$seconds        = isset( $duration_parts[2] ) ? $duration_parts[2] : 0;
+		if ( preg_match( '/^([0-9]+)(?::([0-9]+)(?::([0-9]+(?:\.[0-9]+)?))?)?$/', trim( $video_duration ), $duration_parts ) ) {
+			$hours   = $duration_parts[1];
+			$minutes = $duration_parts[2] ?? 0;
+			$seconds = $duration_parts[3] ?? 0;
 
 			$iso_duration = 'PT' . ( $hours > 0 ? $hours . 'H' : '' ) . ( $minutes > 0 ? $minutes . 'M' : '' ) . ( $seconds > 0 ? $seconds . 'S' : '' );
+			if ( 'PT' === $iso_duration ) {
+				$iso_duration = 'PT0S';
+			}
 		}
 
 		// Prepare schema array.
@@ -998,7 +1000,7 @@ function display_rich_snippet( $content ) {
 		} elseif ( '' !== trim( $video_emb_url ) ) {
 			$video .= '<meta itemprop="embedURL" content="' . esc_attr( $video_emb_url ) . '">';
 		}
-		if ( '' !== trim( $video_duration ) ) {
+		if ( '' !== $iso_duration ) {
 			$video .= '<meta itemprop="duration" content="' . esc_attr( $iso_duration ) . '">';
 		}
 		if ( '' !== trim( $video_date ) ) {
