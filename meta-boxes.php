@@ -890,7 +890,7 @@ function bsf_metaboxes( array $meta_boxes ) {
 
 			array(
 				'name'  => __( 'Video Duration', 'rich-snippets' ),
-				'desc'  => __( 'Enter the duration for this video', 'rich-snippets' ),
+				'desc'  => __( 'Enter the duration for this video in hours:minutes:seconds format. Example: 00:05:30', 'rich-snippets' ),
 				'id'    => $prefix . 'video_duration',
 				'class' => 'video',
 				'type'  => 'text_small',

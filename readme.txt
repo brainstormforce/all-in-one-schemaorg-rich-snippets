@@ -124,6 +124,9 @@ Probably. Forwarding headers from private network addresses are trusted on the a
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+### 1.7.12 ###
+- Fix: Video schema no longer outputs an invalid duration. A zero duration now shows as PT0S, durations already written in ISO 8601 format (such as PT1M30S) are kept, and text that is not a valid duration is left out instead.
+
 ### 1.7.11 ###
 - Fix: The "Remove" and "Remove Image" buttons on schema image fields now clear the field.
 - Fix: Password-protected posts now show their schema details and rating form only after the password is entered.
