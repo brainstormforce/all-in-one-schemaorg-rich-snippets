@@ -82,9 +82,10 @@ function bsf_clamp_star_rating( $rating ) {
  * Convert the free-text Video Duration value into an ISO 8601 duration.
  *
  * Keeps the existing hours:minutes:seconds reading (minutes and seconds are
- * optional, an empty segment counts as zero, seconds may have a fraction) and
- * accepts values already written as ISO 8601, e.g. PT1M30S. Anything else
- * returns an empty string so no invalid duration reaches the schema output.
+ * optional, an empty segment counts as zero, and the last non-zero segment may
+ * have a fraction, e.g. 1.5 or 00:00:03.5) and accepts values already written
+ * as ISO 8601, e.g. PT1M30S. Anything else returns an empty string so no
+ * invalid duration reaches the schema output.
  *
  * @since x.x.x
  * @param mixed $value Stored Video Duration value.
@@ -106,7 +107,8 @@ function bsf_video_duration_to_iso( $value ) {
 		return strtoupper( $value );
 	}
 
-	if ( ! preg_match( '/^(\d*)(?::(\d*)(?::(\d*(?:\.\d+)?))?)?$/', $value, $parts ) ) {
+	// Each segment is empty or digits with an optional fraction, e.g. 1, 01 or 1.5 (not .5).
+	if ( ! preg_match( '/^((?:\d+(?:\.\d+)?)?)(?::((?:\d+(?:\.\d+)?)?)(?::((?:\d+(?:\.\d+)?)?))?)?$/', $value, $parts ) ) {
 		return '';
 	}
 
@@ -116,6 +118,12 @@ function bsf_video_duration_to_iso( $value ) {
 
 	// A value made only of colons, e.g. ":" or "::", has no duration.
 	if ( '' === $hours . $minutes . $seconds ) {
+		return '';
+	}
+
+	// ISO 8601 allows a fraction only on the smallest unit in the output.
+	if ( ( false !== strpos( $hours, '.' ) && ( (float) $minutes > 0 || (float) $seconds > 0 ) )
+		|| ( false !== strpos( $minutes, '.' ) && (float) $seconds > 0 ) ) {
 		return '';
 	}
 
