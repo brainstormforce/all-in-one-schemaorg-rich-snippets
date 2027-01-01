@@ -77,6 +77,64 @@ function bsf_clamp_star_rating( $rating ) {
 
 	return (int) ceil( min( 5, max( 0, (float) $rating ) ) );
 }
+
+/**
+ * Convert the free-text Video Duration value into an ISO 8601 duration.
+ *
+ * Keeps the existing hours:minutes:seconds reading (minutes and seconds are
+ * optional, an empty segment counts as zero, and the last non-zero segment may
+ * have a fraction, e.g. 1.5 or 00:00:03.5) and accepts values already written
+ * as ISO 8601, e.g. PT1M30S. Anything else returns an empty string so no
+ * invalid duration reaches the schema output.
+ *
+ * @since x.x.x
+ * @param mixed $value Stored Video Duration value.
+ * @return string ISO 8601 duration, or an empty string when it cannot be converted.
+ */
+function bsf_video_duration_to_iso( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( '' === $value ) {
+		return '';
+	}
+
+	// Already an ISO 8601 time duration, e.g. PT1M30S.
+	if ( preg_match( '/^PT(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+(?:\.\d+)?S)?$/i', $value ) ) {
+		return strtoupper( $value );
+	}
+
+	// Each segment is empty or digits with an optional fraction, e.g. 1, 01 or 1.5 (not .5).
+	if ( ! preg_match( '/^((?:\d+(?:\.\d+)?)?)(?::((?:\d+(?:\.\d+)?)?)(?::((?:\d+(?:\.\d+)?)?))?)?$/', $value, $parts ) ) {
+		return '';
+	}
+
+	$hours   = isset( $parts[1] ) ? $parts[1] : '';
+	$minutes = isset( $parts[2] ) ? $parts[2] : '';
+	$seconds = isset( $parts[3] ) ? $parts[3] : '';
+
+	// A value made only of colons, e.g. ":" or "::", has no duration.
+	if ( '' === $hours . $minutes . $seconds ) {
+		return '';
+	}
+
+	// ISO 8601 allows a fraction only on the smallest unit in the output.
+	if ( ( false !== strpos( $hours, '.' ) && ( (float) $minutes > 0 || (float) $seconds > 0 ) )
+		|| ( false !== strpos( $minutes, '.' ) && (float) $seconds > 0 ) ) {
+		return '';
+	}
+
+	$iso = 'PT'
+		. ( (float) $hours > 0 ? $hours . 'H' : '' )
+		. ( (float) $minutes > 0 ? $minutes . 'M' : '' )
+		. ( (float) $seconds > 0 ? $seconds . 'S' : '' );
+
+	return 'PT' === $iso ? 'PT0S' : $iso;
+}
+
 /**
  * Function to display the rich snippet output below the content.
  *
@@ -923,16 +981,8 @@ function display_rich_snippet( $content ) {
 			}
 		}
 
-		// Calculate ISO 8601 duration from $video_duration.
-		$iso_duration = '';
-		if ( '' !== trim( $video_duration ) ) {
-			$duration_parts = explode( ':', $video_duration );
-			$hours          = isset( $duration_parts[0] ) ? $duration_parts[0] : 0;
-			$minutes        = isset( $duration_parts[1] ) ? $duration_parts[1] : 0;
-			$seconds        = isset( $duration_parts[2] ) ? $duration_parts[2] : 0;
-
-			$iso_duration = 'PT' . ( $hours > 0 ? $hours . 'H' : '' ) . ( $minutes > 0 ? $minutes . 'M' : '' ) . ( $seconds > 0 ? $seconds . 'S' : '' );
-		}
+		// Calculate ISO 8601 duration from $video_duration. Empty when the value is blank or malformed.
+		$iso_duration = bsf_video_duration_to_iso( $video_duration );
 
 		// Prepare schema array.
 		$schema = array(
@@ -998,7 +1048,7 @@ function display_rich_snippet( $content ) {
 		} elseif ( '' !== trim( $video_emb_url ) ) {
 			$video .= '<meta itemprop="embedURL" content="' . esc_attr( $video_emb_url ) . '">';
 		}
-		if ( '' !== trim( $video_duration ) ) {
+		if ( '' !== $iso_duration ) {
 			$video .= '<meta itemprop="duration" content="' . esc_attr( $iso_duration ) . '">';
 		}
 		if ( '' !== trim( $video_date ) ) {
